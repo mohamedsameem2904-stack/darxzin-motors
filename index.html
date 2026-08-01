@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Motors | Global Car Database</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">Apex<span>Motors</span></div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Compare</a></li>
+      <li><a href="#">News</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Search Section -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Discover Every Car on Earth.</h1>
+      <p>Live data powered by the NHTSA. Real-time specs and images.</p>
+      
+      <div class="search-box">
+        <select id="makeSelect">
+          <option value="">-- Select a Brand --</option>
+          <option value="Acura">Acura</option>
+          <option value="Audi">Audi</option>
+          <option value="BMW">BMW</option>
+          <option value="Chevrolet">Chevrolet</option>
+          <option value="Ford">Ford</option>
+          <option value="Honda">Honda</option>
+          <option value="Hyundai">Hyundai</option>
+          <option value="Mercedes-Benz">Mercedes-Benz</option>
+          <option value="Porsche">Porsche</option>
+          <option value="Toyota">Toyota</option>
+        </select>
+        
+        <select id="modelSelect" disabled>
+          <option value="">-- Select a Model --</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Results Grid -->
+  <main class="container">
+    <div id="loadingIndicator" class="hidden">Gathering live data and images...</div>
+    <div id="carGrid" class="grid">
+      <!-- Car cards will be injected here by JavaScript -->
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
