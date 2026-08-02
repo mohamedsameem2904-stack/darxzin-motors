@@ -1,51 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DARXZIN AUTO — BMW · Mercedes-Benz</title>
-
-    <!-- Google Fonts: Inter for clean luxury typography -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Darxzin Motors - Curated Excellence in Automotive Artistry. Premium BMW, Mercedes-Benz, Toyota Supra, and Porsche collections.">
+    <meta name="keywords" content="luxury cars, BMW, Mercedes, Porsche, Supra, exotic cars, classic cars">
+    <meta name="author" content="Darxzin Motors">
+    <meta name="theme-color" content="#0B0B0B">
+    
+    <title>Darxzin Motors | Curated Excellence in Automotive Artistry</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Sans:opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
     <style>
-        /* ============================================================
-                   CSS VARIABLES — Modern Luxury Dark Theme
-                   ============================================================ */
+        /* ============================================
+           CSS VARIABLES & RESET
+           ============================================ */
         :root {
-            --obsidian: #0a0a0a;
-            --charcoal: #111111;
-            --dark-surface: #1a1a1a;
-            --dark-card: #1e1e1e;
-            --glass-bg: rgba(20, 20, 20, 0.55);
-            --glass-border: rgba(255, 255, 255, 0.06);
-
-            --gold: #c9a84c;
-            --gold-dim: rgba(201, 168, 76, 0.25);
-            --silver: #b8b8b8;
-            --white: #f0f0f0;
-            --white-dim: rgba(255, 255, 255, 0.6);
-
-            --bmw-blue: #1c8bff;
-            --bmw-blue-dim: rgba(28, 139, 255, 0.20);
-            --amg-green: #00e676;
-            --amg-green-dim: rgba(0, 230, 118, 0.20);
-
-            --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --radius: 16px;
-            --radius-sm: 10px;
-            --shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
-            --transition: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            --obsidian-950: #050505;
+            --obsidian-900: #0B0B0B;
+            --obsidian-800: #1A1A1A;
+            --obsidian-700: #2B2B2B;
+            --obsidian-600: #3D3D3D;
+            --obsidian-500: #525252;
+            --obsidian-400: #7A7A7A;
+            --obsidian-300: #A3A3A3;
+            --obsidian-200: #CCCCCC;
+            --obsidian-100: #E5E5E5;
+            
+            --gold: #C9A96E;
+            --gold-light: #D4B87A;
+            --gold-dark: #B8944F;
+            --bronze: #CD7F32;
+            
+            --font-display: 'Cormorant Garamond', serif;
+            --font-elegant: 'Playfair Display', serif;
+            --font-sans: 'DM Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            
+            --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        /* ============================================================
-                   RESET & BASE
-                   ============================================================ */
-        *,
-        *::before,
-        *::after {
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -53,1548 +55,2327 @@
 
         html {
             scroll-behavior: smooth;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
+            scrollbar-width: thin;
+            scrollbar-color: var(--obsidian-700) var(--obsidian-950);
         }
 
         body {
-            font-family: var(--font);
-            background: var(--obsidian);
-            color: var(--white);
+            font-family: var(--font-sans);
+            background-color: var(--obsidian-950);
+            color: var(--obsidian-100);
             line-height: 1.6;
             overflow-x: hidden;
-            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
         }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--obsidian-950); }
+        ::-webkit-scrollbar-thumb { background: var(--obsidian-700); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--obsidian-600); }
 
         ::selection {
-            background: var(--gold);
-            color: var(--obsidian);
+            background: rgba(201, 169, 110, 0.3);
+            color: #FFFFFF;
         }
 
-        img {
-            display: block;
-            max-width: 100%;
-            height: auto;
-        }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; height: auto; }
 
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        /* scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--charcoal);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--gold);
-            border-radius: 10px;
-        }
-
-        /* ============================================================
-                   UTILITY
-                   ============================================================ */
         .container {
-            max-width: 1440px;
+            max-width: 1400px;
             margin: 0 auto;
-            padding: 0 40px;
+            padding: 0 2rem;
         }
 
-        .section-label {
-            font-size: 0.75rem;
-            letter-spacing: 0.35em;
-            text-transform: uppercase;
-            color: var(--silver);
-            margin-bottom: 8px;
-            font-weight: 500;
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
         }
 
-        .section-title {
-            font-size: clamp(2rem, 4vw, 3.2rem);
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            line-height: 1.1;
-            margin-bottom: 12px;
-        }
-        .section-title .gold {
-            color: var(--gold);
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .section-sub {
-            color: var(--white-dim);
-            font-size: 1.05rem;
-            max-width: 600px;
-            font-weight: 300;
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
-        /* Glassmorphism card base */
-        .glass {
-            background: var(--glass-bg);
-            backdrop-filter: blur(14px) saturate(1.2);
-            -webkit-backdrop-filter: blur(14px) saturate(1.2);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius);
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(201, 169, 110, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(201, 169, 110, 0.6); }
         }
 
-        /* ============================================================
-                   HEADER
-                   ============================================================ */
-        .header {
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        .navbar {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
             z-index: 1000;
-            padding: 16px 0;
-            background: rgba(10, 10, 10, 0.7);
-            backdrop-filter: blur(18px) saturate(1.3);
-            -webkit-backdrop-filter: blur(18px) saturate(1.3);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-            transition: var(--transition);
-        }
-        .header.scrolled {
-            background: rgba(10, 10, 10, 0.92);
-            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+            padding: 1.5rem 0;
+            transition: all 0.5s var(--transition-smooth);
         }
 
-        .header-inner {
+        .navbar.scrolled {
+            background: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--obsidian-800);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
             display: flex;
-            align-items: center;
             justify-content: space-between;
+            align-items: center;
         }
 
         .logo {
             display: flex;
             align-items: center;
-            gap: 12px;
-            font-size: 1.25rem;
+            gap: 0.5rem;
+            font-family: var(--font-display);
+            font-size: 1.5rem;
             font-weight: 700;
-            letter-spacing: -0.02em;
+            z-index: 1001;
         }
-        .logo .accent {
+
+        .logo-text { color: #FFFFFF; }
+        .logo-accent { color: var(--gold); }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-link {
+            color: var(--obsidian-300);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: color 0.3s;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
             color: var(--gold);
         }
-        .logo .divider {
-            color: var(--white-dim);
-            font-weight: 300;
-            font-size: 0.8rem;
-            opacity: 0.4;
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s var(--transition-smooth);
         }
 
-        .brand-toggle {
-            display: flex;
-            gap: 4px;
-            background: var(--dark-surface);
-            padding: 4px;
-            border-radius: 40px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-        }
-        .brand-btn {
-            padding: 8px 24px;
-            border: none;
-            border-radius: 30px;
-            background: transparent;
-            color: var(--white-dim);
-            font-family: var(--font);
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 0.04em;
-            cursor: pointer;
-            transition: var(--transition);
-            text-transform: uppercase;
-        }
-        .brand-btn.active {
-            background: var(--gold);
-            color: var(--obsidian);
-            box-shadow: 0 4px 20px rgba(201, 168, 76, 0.3);
-        }
-        .brand-btn:hover:not(.active) {
-            color: var(--white);
-        }
-        .brand-btn.bmw.active {
-            background: var(--bmw-blue);
-            color: #fff;
-            box-shadow: 0 4px 20px rgba(28, 139, 255, 0.3);
-        }
-        .brand-btn.mercedes.active {
-            background: var(--gold);
-            color: var(--obsidian);
-            box-shadow: 0 4px 20px rgba(201, 168, 76, 0.3);
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
         }
 
-        /* ============================================================
-                   HERO
-                   ============================================================ */
-        .hero {
-            position: relative;
-            min-height: 100vh;
+        .nav-actions {
             display: flex;
             align-items: center;
-            padding-top: 80px;
-            overflow: hidden;
+            gap: 1.5rem;
         }
+
+        .btn-vip {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.6rem 1.5rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: var(--font-sans);
+            border-radius: 2px;
+        }
+
+        .btn-vip:hover {
+            background: var(--gold);
+            color: var(--obsidian-950);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: #FFFFFF;
+            transition: all 0.3s;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
         .hero-bg {
             position: absolute;
             inset: 0;
-            z-index: 0;
-            background:
-                radial-gradient(ellipse at 70% 30%, rgba(201, 168, 76, 0.08) 0%, transparent 60%),
-                radial-gradient(ellipse at 30% 70%, rgba(28, 139, 255, 0.05) 0%, transparent 50%),
-                var(--obsidian);
+            background: radial-gradient(ellipse at center, #1a1a1a 0%, #0B0B0B 70%);
         }
-        .hero-bg::after {
-            content: '';
+
+        .hero-overlay {
             position: absolute;
             inset: 0;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-            opacity: 0.5;
+            background: linear-gradient(to right, rgba(11,11,11,0.9) 0%, rgba(11,11,11,0.6) 50%, rgba(11,11,11,0.3) 100%);
+        }
+
+        .hero-particles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: float 6s infinite;
+            opacity: 0;
         }
 
         .hero-content {
             position: relative;
-            z-index: 1;
-            max-width: 820px;
-            padding: 60px 0 80px;
+            z-index: 2;
+            max-width: 750px;
+            padding: 0 2rem;
+            margin-left: 5%;
         }
+
         .hero-badge {
-            display: inline-block;
-            padding: 6px 20px;
-            border-radius: 40px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(8px);
-            border: 1px solid var(--glass-border);
-            font-size: 0.7rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--gold);
+            font-size: 0.8rem;
             letter-spacing: 0.3em;
             text-transform: uppercase;
-            color: var(--gold);
-            font-weight: 500;
-            margin-bottom: 24px;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s var(--transition-smooth) 0.3s both;
         }
-        .hero h1 {
-            font-size: clamp(2.8rem, 7vw, 5.6rem);
-            font-weight: 800;
-            line-height: 1.0;
-            letter-spacing: -0.03em;
-            margin-bottom: 16px;
-        }
-        .hero h1 .highlight {
-            background: linear-gradient(135deg, var(--gold), #e8d5a3);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .hero p {
-            font-size: 1.15rem;
-            color: var(--white-dim);
-            max-width: 540px;
-            font-weight: 300;
-            line-height: 1.7;
-            margin-bottom: 36px;
-        }
-        .hero-cta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-        }
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 14px 36px;
-            border-radius: 40px;
+
+        .hero-badge::before {
+            content: '';
+            width: 30px;
+            height: 1px;
             background: var(--gold);
-            color: var(--obsidian);
-            font-family: var(--font);
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 0.04em;
-            border: none;
-            cursor: pointer;
-            transition: var(--transition);
-            text-transform: uppercase;
         }
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 40px rgba(201, 168, 76, 0.35);
-        }
-        .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 14px 36px;
-            border-radius: 40px;
-            background: transparent;
-            color: var(--white);
-            font-family: var(--font);
-            font-size: 0.85rem;
-            font-weight: 500;
-            letter-spacing: 0.04em;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            cursor: pointer;
-            transition: var(--transition);
-            text-transform: uppercase;
-        }
-        .btn-secondary:hover {
-            border-color: var(--gold);
+
+        .hero-subtitle {
+            display: block;
+            font-family: var(--font-elegant);
             color: var(--gold);
-            transform: translateY(-2px);
+            font-size: 1.1rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            animation: fadeInUp 1s var(--transition-smooth) 0.5s both;
         }
 
-        /* Hero floating accent */
-        .hero-accent {
-            position: absolute;
-            right: -5%;
-            bottom: 10%;
-            z-index: 1;
-            font-size: 12rem;
-            font-weight: 900;
-            color: rgba(255, 255, 255, 0.02);
-            letter-spacing: -0.06em;
-            pointer-events: none;
-            line-height: 1;
-        }
-        @media (max-width: 768px) {
-            .hero-accent {
-                display: none;
-            }
+        .hero-title {
+            display: block;
+            font-family: var(--font-display);
+            font-size: clamp(3.5rem, 8vw, 8rem);
+            color: #FFFFFF;
+            line-height: 0.9;
+            font-weight: 700;
+            animation: fadeInUp 1s var(--transition-smooth) 0.7s both;
         }
 
-        /* ============================================================
-                   BRAND INDICATOR
-                   ============================================================ */
-        .brand-indicator {
-            padding: 20px 0 0;
+        .hero-specs {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin: 2.5rem 0;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s var(--transition-smooth) 0.9s both;
+        }
+
+        .spec-item {
             text-align: center;
         }
-        .brand-indicator .pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 6px 20px 6px 16px;
-            border-radius: 40px;
-            background: var(--dark-surface);
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            font-size: 0.75rem;
-            font-weight: 500;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            color: var(--white-dim);
-        }
-        .brand-indicator .pill .dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            display: inline-block;
-            transition: var(--transition);
-        }
-        .brand-indicator .pill .dot.bmw-dot {
-            background: var(--bmw-blue);
-        }
-        .brand-indicator .pill .dot.mercedes-dot {
-            background: var(--gold);
+
+        .spec-number {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 2.5rem;
+            color: var(--gold);
+            font-weight: 700;
         }
 
-        /* ============================================================
-                   MODEL GRID
-                   ============================================================ */
-        .models-section {
-            padding: 60px 0 100px;
-        }
-
-        .models-header {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-bottom: 48px;
-            gap: 20px;
-        }
-        .models-header .left {
-            flex: 1;
-        }
-        .models-count {
-            font-size: 0.8rem;
-            color: var(--white-dim);
-            font-weight: 300;
-            letter-spacing: 0.02em;
-        }
-        .models-count strong {
-            color: var(--white);
-            font-weight: 600;
-        }
-
-        .filter-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-        .filter-tab {
-            padding: 8px 18px;
-            border-radius: 30px;
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            color: var(--white-dim);
-            font-family: var(--font);
+        .spec-label {
+            display: block;
             font-size: 0.7rem;
-            font-weight: 500;
-            letter-spacing: 0.04em;
-            cursor: pointer;
-            transition: var(--transition);
             text-transform: uppercase;
-        }
-        .filter-tab:hover {
-            border-color: rgba(255, 255, 255, 0.2);
-            color: var(--white);
-        }
-        .filter-tab.active {
-            background: var(--gold);
-            border-color: var(--gold);
-            color: var(--obsidian);
-        }
-        .filter-tab.bmw-filter.active {
-            background: var(--bmw-blue);
-            border-color: var(--bmw-blue);
-            color: #fff;
-        }
-        .filter-tab.mercedes-filter.active {
-            background: var(--gold);
-            border-color: var(--gold);
-            color: var(--obsidian);
+            letter-spacing: 0.2em;
+            color: var(--obsidian-400);
+            margin-top: 0.25rem;
         }
 
-        /* ============================================================
-                   MODEL CARDS
-                   ============================================================ */
-        .model-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 28px;
+        .spec-divider {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(to bottom, transparent, var(--obsidian-600), transparent);
         }
 
-        .model-card {
-            background: var(--dark-card);
-            border-radius: var(--radius);
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            transition: var(--transition);
-            cursor: pointer;
-            position: relative;
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s var(--transition-smooth) 1.1s both;
         }
-        .model-card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(201, 168, 76, 0.2);
-            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
-        }
-        .model-card .card-image {
-            position: relative;
-            padding-top: 62%;
-            overflow: hidden;
-            background: var(--charcoal);
-        }
-        .model-card .card-image img {
+
+        .hero-car-visual {
             position: absolute;
-            inset: 0;
+            right: -5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 55%;
+            height: 80%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .car-silhouette {
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            transition: var(--transition);
+            background: linear-gradient(135deg, rgba(26,26,26,0.8), rgba(43,43,43,0.4));
+            border-radius: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(201, 169, 110, 0.2);
+            backdrop-filter: blur(5px);
         }
-        .model-card:hover .card-image img {
-            transform: scale(1.04);
+
+        .car-silhouette i {
+            font-size: 10rem;
+            color: rgba(201, 169, 110, 0.3);
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
         }
-        .model-card .card-badge {
+
+        .car-silhouette p {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: rgba(255,255,255,0.5);
+            letter-spacing: 0.1em;
+        }
+
+        .hero-indicators {
             position: absolute;
-            top: 14px;
-            left: 14px;
-            padding: 4px 14px;
-            border-radius: 30px;
-            font-size: 0.6rem;
-            font-weight: 600;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(6px);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            color: var(--white);
-        }
-        .model-card .card-badge.bmw-badge {
-            background: rgba(28, 139, 255, 0.25);
-            border-color: rgba(28, 139, 255, 0.2);
-            color: var(--bmw-blue);
-        }
-        .model-card .card-badge.mercedes-badge {
-            background: rgba(201, 168, 76, 0.2);
-            border-color: rgba(201, 168, 76, 0.15);
-            color: var(--gold);
-        }
-
-        .model-card .card-body {
-            padding: 24px 24px 20px;
-        }
-        .model-card .card-body h3 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            letter-spacing: -0.01em;
-            margin-bottom: 4px;
-        }
-        .model-card .card-body .subtitle {
-            font-size: 0.8rem;
-            color: var(--white-dim);
-            font-weight: 300;
-            margin-bottom: 12px;
-        }
-        .model-card .card-body .spec-strip {
+            bottom: 2rem;
+            left: 2rem;
             display: flex;
-            flex-wrap: wrap;
-            gap: 12px 20px;
-            padding-top: 14px;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            margin-top: 4px;
-        }
-        .model-card .card-body .spec-strip span {
-            font-size: 0.7rem;
-            color: var(--white-dim);
-            font-weight: 400;
-            letter-spacing: 0.02em;
-        }
-        .model-card .card-body .spec-strip strong {
-            color: var(--white);
-            font-weight: 600;
-        }
-        .model-card .card-body .price-tag {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--gold);
-            margin-top: 10px;
+            gap: 0.75rem;
+            z-index: 3;
         }
 
-        /* ============================================================
-                   DETAIL MODAL
-                   ============================================================ */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 2000;
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 40px 20px;
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-        .modal-overlay.open {
-            display: flex;
-            opacity: 1;
-        }
-        .modal-overlay.open .modal-box {
-            transform: scale(1) translateY(0);
-            opacity: 1;
-        }
-
-        .modal-box {
-            max-width: 960px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
-            background: var(--dark-surface);
-            border-radius: var(--radius);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            box-shadow: var(--shadow);
-            transform: scale(0.96) translateY(20px);
-            opacity: 0;
-            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-            padding: 0;
-        }
-        .modal-box::-webkit-scrollbar {
-            width: 4px;
-        }
-        .modal-box::-webkit-scrollbar-thumb {
-            background: var(--gold);
-        }
-
-        .modal-close {
-            position: sticky;
-            top: 12px;
-            right: 12px;
-            float: right;
-            z-index: 10;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
+        .indicator {
+            width: 30px;
+            height: 2px;
+            background: var(--obsidian-600);
             border: none;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(8px);
-            color: var(--white);
-            font-size: 1.4rem;
             cursor: pointer;
-            transition: var(--transition);
+            transition: all 0.3s;
+        }
+
+        .indicator.active {
+            width: 50px;
+            background: var(--gold);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 3;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--obsidian-400);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: pulse 2s infinite;
+        }
+
+        /* ============================================
+           BUTTONS
+           ============================================ */
+        .btn-premium {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.3s var(--transition-smooth);
+            font-family: var(--font-sans);
+            background: var(--gold);
+            color: var(--obsidian-950);
+            font-weight: 500;
+            border: none;
+            border-radius: 2px;
+        }
+
+        .btn-premium:hover {
+            background: var(--gold-light);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(201, 169, 110, 0.3);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.3s var(--transition-smooth);
+            font-family: var(--font-sans);
+            background: transparent;
+            color: #FFFFFF;
+            border: 1px solid var(--obsidian-600);
+            border-radius: 2px;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        /* ============================================
+           SECTION COMMONS
+           ============================================ */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            font-family: var(--font-elegant);
+            color: var(--gold);
+            font-size: 0.9rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-label::before,
+        .section-label::after {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            color: #FFFFFF;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-desc {
+            color: var(--obsidian-400);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* ============================================
+           BRANDS SECTION
+           ============================================ */
+        .brands {
+            padding: 8rem 0;
+            background: var(--obsidian-900);
+            position: relative;
+        }
+
+        .brands::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(201,169,110,0.02) 3px, rgba(201,169,110,0.02) 6px);
+            pointer-events: none;
+        }
+
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .brand-card {
+            position: relative;
+            height: 480px;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s var(--transition-smooth);
+            border: 1px solid var(--obsidian-800);
+        }
+
+        .brand-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(201, 169, 110, 0.3);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        .brand-bg {
+            position: absolute;
+            inset: 0;
+            transition: transform 0.5s;
+        }
+
+        .brand-card:hover .brand-bg {
+            transform: scale(1.05);
+        }
+
+        .brand-bg-visual {
+            width: 100%;
+            height: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 12px 12px 0 0;
-        }
-        .modal-close:hover {
-            background: var(--gold);
-            color: var(--obsidian);
-            transform: rotate(90deg);
+            transition: all 0.5s;
         }
 
-        .modal-content {
-            padding: 0 40px 40px;
-        }
-        .modal-content .modal-image {
-            width: 100%;
-            height: 340px;
-            object-fit: cover;
-            border-radius: var(--radius) var(--radius) 0 0;
-            margin: -0px -40px 20px;
-            width: calc(100% + 80px);
-        }
-        .modal-content .modal-title {
-            font-size: 2.2rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 4px;
-        }
-        .modal-content .modal-sub {
-            font-size: 1rem;
-            color: var(--white-dim);
-            font-weight: 300;
-            margin-bottom: 16px;
-        }
-        .modal-content .modal-desc {
-            color: var(--white-dim);
-            font-weight: 300;
-            line-height: 1.7;
-            margin-bottom: 24px;
-            max-width: 640px;
+        .brand-bg-visual i {
+            font-size: 6rem;
+            color: rgba(255,255,255,0.05);
+            transition: all 0.5s;
         }
 
-        .spec-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: 16px;
-            margin: 20px 0 28px;
+        .brand-card:hover .brand-bg-visual i {
+            color: rgba(201, 169, 110, 0.2);
+            transform: scale(1.2);
         }
-        .spec-item {
-            background: var(--charcoal);
-            padding: 16px 18px;
-            border-radius: var(--radius-sm);
-            border: 1px solid rgba(255, 255, 255, 0.04);
+
+        .brand-bg-1 { background: linear-gradient(135deg, #0a1929, #1a1a2e); }
+        .brand-bg-2 { background: linear-gradient(135deg, #1a1a1a, #2d2d2d); }
+        .brand-bg-3 { background: linear-gradient(135deg, #1a0a0a, #2e1a1a); }
+        .brand-bg-4 { background: linear-gradient(135deg, #0a0a0a, #1a1a1a); }
+
+        .brand-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(11,11,11,0.95) 0%, transparent 50%);
         }
-        .spec-item .label {
-            font-size: 0.6rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--white-dim);
-            font-weight: 500;
+
+        .brand-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2.5rem;
+            z-index: 2;
         }
-        .spec-item .value {
-            font-size: 1.15rem;
-            font-weight: 700;
-            margin-top: 4px;
-            color: var(--white);
+
+        .brand-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(201, 169, 110, 0.3);
+            background: rgba(201, 169, 110, 0.1);
         }
-        .spec-item .value.gold {
+
+        .brand-icon i {
+            font-size: 1.5rem;
             color: var(--gold);
         }
-        .spec-item .value.blue {
-            color: var(--bmw-blue);
+
+        .brand-subtitle {
+            font-family: var(--font-elegant);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 0.5rem;
         }
 
-        .modal-gallery-toggle {
-            display: flex;
-            gap: 8px;
-            margin: 20px 0 16px;
+        .brand-name {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            color: #FFFFFF;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
         }
-        .modal-gallery-toggle button {
-            padding: 8px 24px;
-            border-radius: 30px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            background: transparent;
-            color: var(--white-dim);
-            font-family: var(--font);
-            font-size: 0.7rem;
+
+        .brand-desc {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .brand-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-count {
+            color: var(--gold);
+            font-size: 0.85rem;
             font-weight: 500;
-            letter-spacing: 0.04em;
-            cursor: pointer;
-            transition: var(--transition);
+        }
+
+        .brand-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #FFFFFF;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .brand-link:hover {
+            gap: 0.75rem;
+            color: var(--gold);
+        }
+
+        /* ============================================
+           VAULT SECTION
+           ============================================ */
+        .vault {
+            padding: 8rem 0;
+            background: var(--obsidian-950);
+        }
+
+        .vault-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            margin-bottom: 6rem;
+            padding: 2rem 0;
+        }
+
+        .vault-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .vault-visual {
+            position: relative;
+            height: 450px;
+            border-radius: 1.5rem;
+            overflow: hidden;
+        }
+
+        .vault-visual-inner {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--obsidian-800), var(--obsidian-900));
+            border: 1px solid var(--obsidian-700);
+            border-radius: 1.5rem;
+            transition: all 0.5s;
+        }
+
+        .vault-visual-inner i {
+            font-size: 7rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .vault-visual-inner span {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--obsidian-400);
+            letter-spacing: 0.1em;
+        }
+
+        .vault-tag {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            background: var(--gold);
+            color: var(--obsidian-950);
+            padding: 0.5rem 1.2rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
             text-transform: uppercase;
         }
-        .modal-gallery-toggle button.active {
+
+        .vault-label {
+            font-family: var(--font-elegant);
+            color: var(--gold);
+            font-size: 0.85rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .vault-name {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .vault-line {
+            width: 60px;
+            height: 2px;
             background: var(--gold);
-            border-color: var(--gold);
-            color: var(--obsidian);
-        }
-        .modal-gallery-toggle button:hover:not(.active) {
-            border-color: rgba(255, 255, 255, 0.2);
-            color: var(--white);
+            margin-bottom: 1.5rem;
+            opacity: 0.5;
         }
 
-        .modal-gallery-images {
+        .vault-text {
+            color: var(--obsidian-300);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .vault-specs {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-top: 8px;
-        }
-        .modal-gallery-images img {
-            width: 100%;
-            height: 120px;
-            object-fit: cover;
-            border-radius: var(--radius-sm);
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            transition: var(--transition);
-            cursor: pointer;
-        }
-        .modal-gallery-images img:hover {
-            transform: scale(1.02);
-            border-color: var(--gold);
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            padding: 1.5rem 0;
+            border-top: 1px solid var(--obsidian-800);
+            border-bottom: 1px solid var(--obsidian-800);
+            margin-bottom: 2rem;
         }
 
-        /* ============================================================
-                   RESPONSIVE
-                   ============================================================ */
+        .vault-spec-value {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 1.8rem;
+            color: #FFFFFF;
+            font-weight: 700;
+        }
+
+        .vault-spec-label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--obsidian-500);
+            margin-top: 0.25rem;
+        }
+
+        .vault-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .vault-item.reverse .vault-visual {
+            order: 1;
+        }
+
+        /* ============================================
+           MARQUEE SECTION
+           ============================================ */
+        .marquee-section {
+            padding: 3rem 0;
+            background: var(--obsidian-900);
+            border-top: 1px solid var(--obsidian-800);
+            border-bottom: 1px solid var(--obsidian-800);
+            overflow: hidden;
+        }
+
+        .marquee-track {
+            display: flex;
+            animation: marquee 35s linear infinite;
+        }
+
+        .marquee-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-shrink: 0;
+            padding: 0 1.5rem;
+        }
+
+        .marquee-content span {
+            color: var(--obsidian-400);
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            letter-spacing: 0.1em;
+            white-space: nowrap;
+            transition: color 0.3s;
+        }
+
+        .marquee-content span:hover {
+            color: var(--gold);
+        }
+
+        .marquee-dot {
+            color: var(--gold) !important;
+            font-size: 0.5rem !important;
+        }
+
+        /* ============================================
+           SHOWROOM SECTION
+           ============================================ */
+        .showroom {
+            padding: 8rem 0;
+            background: var(--obsidian-950);
+        }
+
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--obsidian-700);
+            color: var(--obsidian-400);
+            padding: 0.7rem 1.8rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border-radius: 2px;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(201, 169, 110, 0.08);
+        }
+
+        .vehicles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .vehicle-card {
+            background: var(--obsidian-900);
+            border: 1px solid var(--obsidian-800);
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: all 0.4s var(--transition-smooth);
+        }
+
+        .vehicle-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(201, 169, 110, 0.4);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+        }
+
+        .vehicle-img {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .vehicle-img-inner {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--obsidian-800), var(--obsidian-700));
+            transition: transform 0.5s;
+        }
+
+        .vehicle-card:hover .vehicle-img-inner {
+            transform: scale(1.05);
+        }
+
+        .vehicle-img-inner i {
+            font-size: 4rem;
+            color: var(--obsidian-500);
+            transition: color 0.3s;
+        }
+
+        .vehicle-card:hover .vehicle-img-inner i {
+            color: var(--gold);
+        }
+
+        .vehicle-tag {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--gold);
+            color: var(--obsidian-950);
+            padding: 0.3rem 0.8rem;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .vehicle-info {
+            padding: 1.5rem;
+        }
+
+        .vehicle-name {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            color: #FFFFFF;
+            margin-bottom: 0.25rem;
+        }
+
+        .vehicle-year {
+            font-size: 0.85rem;
+            color: var(--obsidian-400);
+            margin-bottom: 1rem;
+        }
+
+        .vehicle-mini-specs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .vehicle-mini-specs span {
+            font-size: 0.75rem;
+            color: var(--obsidian-300);
+            padding: 0.3rem 0.75rem;
+            background: var(--obsidian-800);
+            border-radius: 0.25rem;
+        }
+
+        .vehicle-price {
+            font-family: var(--font-mono);
+            font-size: 1.6rem;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .showroom-cta {
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        /* ============================================
+           CONCIERGE SECTION
+           ============================================ */
+        .concierge {
+            padding: 8rem 0;
+            background: var(--obsidian-900);
+        }
+
+        .concierge-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .concierge-text {
+            color: var(--obsidian-300);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .concierge-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .concierge-list-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--obsidian-300);
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--obsidian-800);
+        }
+
+        .concierge-list-item i {
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        .concierge-form-wrap {
+            background: var(--obsidian-950);
+            padding: 3rem;
+            border-radius: 1.5rem;
+            border: 1px solid var(--obsidian-800);
+        }
+
+        .concierge-form-title {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: #FFFFFF;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            background: var(--obsidian-900);
+            border: 1px solid var(--obsidian-700);
+            color: #FFFFFF;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.1);
+        }
+
+        .form-group select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23C9A96E' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            padding-right: 2.5rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-full {
+            width: 100%;
+            justify-content: center;
+            padding: 1.1rem;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            background: var(--obsidian-950);
+            border-top: 1px solid var(--obsidian-800);
+            padding: 5rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand .logo-text { font-size: 1.3rem; }
+
+        .footer-brand p {
+            color: var(--obsidian-400);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .footer-col h4 {
+            color: #FFFFFF;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-col ul {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .footer-col a {
+            color: var(--obsidian-400);
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--gold);
+        }
+
+        .footer-col p {
+            color: var(--obsidian-400);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-email {
+            color: var(--gold) !important;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid var(--obsidian-800);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--obsidian-500);
+            font-size: 0.85rem;
+        }
+
+        .footer-tagline {
+            color: var(--obsidian-600);
+            font-style: italic;
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 1200px) {
+            .hero-car-visual {
+                width: 65%;
+                right: -15%;
+                opacity: 0.4;
+            }
+        }
+
         @media (max-width: 1024px) {
-            .container {
-                padding: 0 24px;
+            .brands-grid {
+                grid-template-columns: 1fr;
             }
-            .model-grid {
-                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            
+            .vault-item {
+                grid-template-columns: 1fr;
+                gap: 2rem;
             }
-            .hero h1 {
-                font-size: clamp(2.4rem, 6vw, 4rem);
+            
+            .vault-item.reverse .vault-visual {
+                order: 0;
+            }
+            
+            .concierge-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .hero-car-visual {
+                opacity: 0.25;
             }
         }
 
         @media (max-width: 768px) {
-            .container {
-                padding: 0 16px;
-            }
-            .header-inner {
-                flex-wrap: wrap;
-                gap: 10px;
-            }
-            .logo {
-                font-size: 1rem;
-            }
-            .brand-toggle {
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
                 width: 100%;
+                height: 100vh;
+                background: rgba(5, 5, 5, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 3rem;
+                transition: right 0.4s var(--transition-smooth);
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-link {
+                font-size: 1.5rem;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hero-content {
+                margin-left: 0;
+                text-align: center;
+                max-width: 100%;
+            }
+            
+            .hero-specs {
                 justify-content: center;
             }
-            .brand-btn {
-                padding: 6px 16px;
-                font-size: 0.7rem;
-                flex: 1;
-                text-align: center;
+            
+            .hero-cta {
+                justify-content: center;
             }
-            .hero {
-                min-height: 80vh;
-                padding-top: 120px;
+            
+            .hero-car-visual {
+                display: none;
             }
-            .hero h1 {
-                font-size: clamp(2rem, 10vw, 2.8rem);
+
+            .hero-badge {
+                justify-content: center;
             }
-            .hero p {
-                font-size: 0.95rem;
+            
+            .container {
+                padding: 0 1.2rem;
             }
-            .model-grid {
+            
+            .vault-name {
+                font-size: 2.5rem;
+            }
+            
+            .footer-grid {
                 grid-template-columns: 1fr;
-                gap: 20px;
+                gap: 2rem;
             }
-            .models-header {
+            
+            .footer-bottom {
                 flex-direction: column;
-                align-items: stretch;
-                gap: 16px;
+                text-align: center;
+                gap: 0.5rem;
             }
-            .filter-tabs {
-                flex-wrap: wrap;
+
+            .brand-card {
+                height: 380px;
             }
-            .modal-content {
-                padding: 0 20px 24px;
-            }
-            .modal-content .modal-image {
-                height: 200px;
-                margin: 0 -20px 16px;
-                width: calc(100% + 40px);
-                border-radius: var(--radius) var(--radius) 0 0;
-            }
-            .modal-content .modal-title {
-                font-size: 1.6rem;
-            }
-            .spec-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .modal-gallery-images {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .modal-gallery-images img {
-                height: 100px;
-            }
-            .modal-close {
-                top: 8px;
-                right: 8px;
-                width: 34px;
-                height: 34px;
-                font-size: 1.1rem;
-            }
-            .btn-primary,
-            .btn-secondary {
-                padding: 12px 24px;
-                font-size: 0.75rem;
-            }
-            .section-title {
-                font-size: 1.6rem;
-            }
-            .models-count {
-                font-size: 0.7rem;
+
+            .brand-name {
+                font-size: 2.2rem;
             }
         }
 
         @media (max-width: 480px) {
-            .brand-btn {
-                padding: 5px 10px;
-                font-size: 0.6rem;
+            .hero-specs {
+                gap: 1rem;
             }
-            .hero h1 {
+            
+            .spec-number {
                 font-size: 1.8rem;
             }
+            
             .hero-cta {
                 flex-direction: column;
             }
-            .hero-cta .btn-primary,
-            .hero-cta .btn-secondary {
+            
+            .btn-premium,
+            .btn-outline {
                 width: 100%;
                 justify-content: center;
             }
-            .spec-grid {
+
+            .vault-specs {
                 grid-template-columns: 1fr 1fr;
-                gap: 10px;
+                gap: 1rem;
             }
-            .spec-item {
-                padding: 12px 14px;
-            }
-            .spec-item .value {
-                font-size: 0.95rem;
-            }
-        }
 
-        /* ============================================================
-                   LOADING SHIMMER
-                   ============================================================ */
-        .shimmer {
-            background: linear-gradient(90deg, var(--dark-card) 25%, var(--charcoal) 50%, var(--dark-card) 75%);
-            background-size: 200% 100%;
-            animation: shimmer 1.8s infinite;
-        }
-        @keyframes shimmer {
-            0% {
-                background-position: -200% 0;
+            .vault-spec-value {
+                font-size: 1.4rem;
             }
-            100% {
-                background-position: 200% 0;
+
+            .brand-card {
+                height: 320px;
             }
-        }
-
-        /* ============================================================
-                   FOOTER
-                   ============================================================ */
-        .footer {
-            padding: 40px 0 30px;
-            border-top: 1px solid rgba(255, 255, 255, 0.04);
-            text-align: center;
-            color: var(--white-dim);
-            font-size: 0.75rem;
-            letter-spacing: 0.04em;
-            font-weight: 300;
-        }
-        .footer .gold {
-            color: var(--gold);
-        }
-        .footer a {
-            color: var(--gold);
-            transition: var(--transition);
-        }
-        .footer a:hover {
-            color: var(--white);
-        }
-
-        /* extra polish */
-        .no-results {
-            text-align: center;
-            padding: 60px 20px;
-            color: var(--white-dim);
-            grid-column: 1 / -1;
-        }
-        .no-results h3 {
-            font-size: 1.4rem;
-            color: var(--white);
-            margin-bottom: 6px;
         }
     </style>
 </head>
 <body>
-
-    <!-- ============================================================
-    HEADER
-    ============================================================ -->
-    <header class="header" id="header">
-        <div class="container header-inner">
-            <div class="logo">
-                <span>DARXZIN</span>
-                <span class="accent">AUTO</span>
-                <span class="divider">|</span>
-                <span style="font-weight:300;font-size:0.8rem;color:var(--white-dim);">BMW · Mercedes‑Benz</span>
-            </div>
-            <div class="brand-toggle" id="brandToggle">
-                <button class="brand-btn bmw active" data-brand="bmw">BMW</button>
-                <button class="brand-btn mercedes" data-brand="mercedes">Mercedes‑Benz</button>
-            </div>
-        </div>
-    </header>
-
-    <!-- ============================================================
-    HERO
-    ============================================================ -->
-    <section class="hero" id="hero">
-        <div class="hero-bg"></div>
-        <div class="container hero-content">
-            <div class="hero-badge">✦ 2026 Collection</div>
-            <h1>
-                The Art of<br />
-                <span class="highlight">Automotive</span> Excellence
-            </h1>
-            <p>
-                Explore the pinnacle of German engineering — from the
-                track‑bred fury of BMW M‑Power to the sensual, avant‑garde
-                luxury of Mercedes‑Benz.
-            </p>
-            <div class="hero-cta">
-                <button class="btn-primary" id="scrollToModels">Explore Models ↓</button>
-                <button class="btn-secondary" id="toggleBrandBtn">Switch to Mercedes</button>
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-text">DARXZIN</span>
+                <span class="logo-accent">MOTORS</span>
+            </a>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#brands" class="nav-link">Collections</a></li>
+                <li><a href="#vault" class="nav-link">The Vault</a></li>
+                <li><a href="#showroom" class="nav-link">Showroom</a></li>
+                <li><a href="#concierge" class="nav-link">Concierge</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="btn-vip" onclick="document.getElementById('concierge').scrollIntoView({behavior:'smooth'})">VIP Access</button>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
             </div>
         </div>
-        <div class="hero-accent">M · G</div>
-    </section>
+    </nav>
 
-    <!-- ============================================================
-    BRAND INDICATOR
-    ============================================================ -->
-    <div class="brand-indicator">
-        <div class="pill">
-            <span class="dot bmw-dot" id="brandDot"></span>
-            <span id="brandLabel">BMW · M‑Power</span>
-        </div>
-    </div>
-
-    <!-- ============================================================
-    MODELS SECTION
-    ============================================================ -->
-    <section class="models-section" id="modelsSection">
-        <div class="container">
-            <div class="models-header">
-                <div class="left">
-                    <div class="section-label">The Lineup</div>
-                    <h2 class="section-title">
-                        <span id="brandTitle">BMW</span> <span class="gold">Models</span>
-                    </h2>
-                    <div class="models-count">
-                        <strong id="modelCount">0</strong> models available
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero" id="home">
+        <!-- Slide 1: Porsche 911 GT3 RS -->
+        <div class="hero-slide active" data-index="0">
+            <div class="hero-bg"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-particles" id="particles1"></div>
+            
+            <div class="hero-content">
+                <div class="hero-badge">Curated Excellence</div>
+                <span class="hero-subtitle">Weissach Perfection</span>
+                <h1 class="hero-title">Porsche 911<br>GT3 RS</h1>
+                <div class="hero-specs">
+                    <div class="spec-item">
+                        <span class="spec-number counter" data-target="518">518</span>
+                        <span class="spec-label">Horsepower</span>
+                    </div>
+                    <div class="spec-divider"></div>
+                    <div class="spec-item">
+                        <span class="spec-number">2024</span>
+                        <span class="spec-label">Year</span>
+                    </div>
+                    <div class="spec-divider"></div>
+                    <div class="spec-item">
+                        <span class="spec-number">3.0s</span>
+                        <span class="spec-label">0-60 MPH</span>
                     </div>
                 </div>
-                <div class="filter-tabs" id="filterTabs">
-                    <button class="filter-tab active" data-filter="all">All</button>
-                    <button class="filter-tab" data-filter="sedan">Sedan</button>
-                    <button class="filter-tab" data-filter="suv">SUV</button>
-                    <button class="filter-tab" data-filter="coupe">Coupe</button>
-                    <button class="filter-tab" data-filter="electric">Electric</button>
-                    <button class="filter-tab" data-filter="roadster">Roadster</button>
+                <div class="hero-cta">
+                    <a href="#showroom" class="btn-premium">
+                        <span>Explore Vehicle</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#brands" class="btn-outline">View All Inventory</a>
                 </div>
             </div>
+            
+            <div class="hero-car-visual">
+                <div class="car-silhouette">
+                    <i class="fas fa-car-side"></i>
+                    <p>911 GT3 RS</p>
+                </div>
+            </div>
+        </div>
 
-            <div class="model-grid" id="modelGrid">
-                <!-- Cards injected by JS -->
+        <!-- Slide 2: BMW M4 CSL -->
+        <div class="hero-slide" data-index="1">
+            <div class="hero-bg"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-particles" id="particles2"></div>
+            
+            <div class="hero-content">
+                <div class="hero-badge">Curated Excellence</div>
+                <span class="hero-subtitle">Lightweight Legend</span>
+                <h1 class="hero-title">BMW M4<br>CSL</h1>
+                <div class="hero-specs">
+                    <div class="spec-item">
+                        <span class="spec-number">543</span>
+                        <span class="spec-label">Horsepower</span>
+                    </div>
+                    <div class="spec-divider"></div>
+                    <div class="spec-item">
+                        <span class="spec-number">2024</span>
+                        <span class="spec-label">Year</span>
+                    </div>
+                    <div class="spec-divider"></div>
+                    <div class="spec-item">
+                        <span class="spec-number">3.4s</span>
+                        <span class="spec-label">0-60 MPH</span>
+                    </div>
+                </div>
+                <div class="hero-cta">
+                    <a href="#showroom" class="btn-premium">
+                        <span>Explore Vehicle</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#brands" class="btn-outline">View All Inventory</a>
+                </div>
+            </div>
+            
+            <div class="hero-car-visual">
+                <div class="car-silhouette">
+                    <i class="fas fa-car-side"></i>
+                    <p>M4 CSL</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Mercedes AMG GT -->
+        <div class="hero-slide" data-index="2">
+            <div class="hero-bg"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-particles" id="particles3"></div>
+            
+            <div class="hero-content">
+                <div class="hero-badge">Curated Excellence</div>
+                <span class="hero-subtitle">Nürburgring Legend</span>
+                <h1 class="hero-title">Mercedes-AMG<br>GT Black Series</h1>
+                <div class="hero-specs">
+                    <div class="spec-item">
+                        <span class="spec-number">720</span>
+                        <span class="spec-label">Horsepower</span>
+                    </div>
+                    <div class="spec-divider"></div>
+                    <div class="spec-item">
+                        <span class="spec-number">2024</span>
+                        <span class="spec-label">Year</span>
+                    </div>
+                    <div class="spec-divider"></div>
+                    <div class="spec-item">
+                        <span class="spec-number">3.1s</span>
+                        <span class="spec-label">0-60 MPH</span>
+                    </div>
+                </div>
+                <div class="hero-cta">
+                    <a href="#showroom" class="btn-premium">
+                        <span>Explore Vehicle</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#brands" class="btn-outline">View All Inventory</a>
+                </div>
+            </div>
+            
+            <div class="hero-car-visual">
+                <div class="car-silhouette">
+                    <i class="fas fa-car-side"></i>
+                    <p>AMG GT BS</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Toyota Supra MK4 -->
+        <div class="hero-slide" data-index="3">
+            <div class="hero-bg"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-particles" id="particles4"></div>
+            
+            <div class="hero-content">
+                <div class="hero-badge">Curated Excellence</div>
+                <span class="hero-subtitle">The Golden Era</span>
+                <h1 class="hero-title">Toyota Supra<br>MK4 Turbo</h1>
+                <div class="hero-specs">
+                    <div class="spec-item">
+                        <span class="spec-number">320</span>
+                        <span class="spec-label">Horsepower</span>
+                    </div>
+                    <div class="spec-divider"></div>
+                    <div class="spec-item">
+                        <span class="spec-number">1998</span>
+                        <span class="spec-label">Year</span>
+                    </div>
+                    <div class="spec-divider"></div>
+                    <div class="spec-item">
+                        <span class="spec-number">4.9s</span>
+                        <span class="spec-label">0-60 MPH</span>
+                    </div>
+                </div>
+                <div class="hero-cta">
+                    <a href="#showroom" class="btn-premium">
+                        <span>Explore Vehicle</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#brands" class="btn-outline">View All Inventory</a>
+                </div>
+            </div>
+            
+            <div class="hero-car-visual">
+                <div class="car-silhouette">
+                    <i class="fas fa-car-side"></i>
+                    <p>Supra MK4</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Indicators -->
+        <div class="hero-indicators">
+            <button class="indicator active" data-slide="0"></button>
+            <button class="indicator" data-slide="1"></button>
+            <button class="indicator" data-slide="2"></button>
+            <button class="indicator" data-slide="3"></button>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ==================== BRANDS SECTION ==================== -->
+    <section class="brands" id="brands">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Curated Collections</div>
+                <h2 class="section-title">Select Your Marque</h2>
+                <p class="section-desc">
+                    Explore our meticulously curated inventory of the world's most prestigious automotive marques.
+                </p>
+            </div>
+            
+            <div class="brands-grid">
+                <!-- BMW -->
+                <div class="brand-card reveal">
+                    <div class="brand-bg brand-bg-1">
+                        <div class="brand-bg-visual">
+                            <i class="fas fa-circle-notch"></i>
+                        </div>
+                    </div>
+                    <div class="brand-overlay"></div>
+                    <div class="brand-content">
+                        <div class="brand-icon">
+                            <i class="fas fa-circle-notch"></i>
+                        </div>
+                        <p class="brand-subtitle">The Ultimate Driving Machine</p>
+                        <h3 class="brand-name">BMW</h3>
+                        <p class="brand-desc">From M Power legends to modern masterpieces</p>
+                        <div class="brand-footer">
+                            <span class="brand-count">45+ Vehicles</span>
+                            <a href="#" class="brand-link">
+                                Explore <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mercedes-Benz -->
+                <div class="brand-card reveal">
+                    <div class="brand-bg brand-bg-2">
+                        <div class="brand-bg-visual">
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="brand-overlay"></div>
+                    <div class="brand-content">
+                        <div class="brand-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="brand-subtitle">The Best or Nothing</p>
+                        <h3 class="brand-name">Mercedes-Benz</h3>
+                        <p class="brand-desc">AMG performance meets luxury refinement</p>
+                        <div class="brand-footer">
+                            <span class="brand-count">38+ Vehicles</span>
+                            <a href="#" class="brand-link">
+                                Explore <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Toyota Supra -->
+                <div class="brand-card reveal">
+                    <div class="brand-bg brand-bg-3">
+                        <div class="brand-bg-visual">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                    </div>
+                    <div class="brand-overlay"></div>
+                    <div class="brand-content">
+                        <div class="brand-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <p class="brand-subtitle">The Legend Lives Forever</p>
+                        <h3 class="brand-name">Toyota Supra</h3>
+                        <p class="brand-desc">All generations of the iconic sports car</p>
+                        <div class="brand-footer">
+                            <span class="brand-count">12+ Vehicles</span>
+                            <a href="#" class="brand-link">
+                                Explore <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Porsche -->
+                <div class="brand-card reveal">
+                    <div class="brand-bg brand-bg-4">
+                        <div class="brand-bg-visual">
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
+                    </div>
+                    <div class="brand-overlay"></div>
+                    <div class="brand-content">
+                        <div class="brand-icon">
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
+                        <p class="brand-subtitle">There Is No Substitute</p>
+                        <h3 class="brand-name">Porsche</h3>
+                        <p class="brand-desc">Engineering excellence from Stuttgart</p>
+                        <div class="brand-footer">
+                            <span class="brand-count">52+ Vehicles</span>
+                            <a href="#" class="brand-link">
+                                Explore <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- ============================================================
-    DETAIL MODAL
-    ============================================================ -->
-    <div class="modal-overlay" id="detailModal">
-        <div class="modal-box" id="modalBox">
-            <button class="modal-close" id="modalClose">✕</button>
-            <div class="modal-content" id="modalContent">
-                <!-- Injected by JS -->
+    <!-- ==================== THE VAULT SECTION ==================== -->
+    <section class="vault" id="vault">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Exclusive Collection</div>
+                <h2 class="section-title">The Vault</h2>
+                <p class="section-desc">
+                    A carefully curated selection of the world's most significant automobiles.
+                </p>
+            </div>
+            
+            <!-- Porsche 959 -->
+            <div class="vault-item reveal">
+                <div class="vault-visual">
+                    <div class="vault-visual-inner">
+                        <i class="fas fa-crown"></i>
+                        <span>Porsche 959</span>
+                    </div>
+                    <div class="vault-tag">Ultra Rare</div>
+                </div>
+                <div class="vault-details">
+                    <p class="vault-label">Engineering Marvel</p>
+                    <h3 class="vault-name">Porsche 959</h3>
+                    <div class="vault-line"></div>
+                    <p class="vault-text">
+                        The car that redefined what was possible. A technological tour de force 
+                        that pioneered all-wheel drive, sequential turbocharging, and adjustable 
+                        suspension in a production car.
+                    </p>
+                    <div class="vault-specs">
+                        <div>
+                            <span class="vault-spec-value">1987</span>
+                            <span class="vault-spec-label">Year</span>
+                        </div>
+                        <div>
+                            <span class="vault-spec-value">444 hp</span>
+                            <span class="vault-spec-label">Power</span>
+                        </div>
+                        <div>
+                            <span class="vault-spec-value">337</span>
+                            <span class="vault-spec-label">Units Made</span>
+                        </div>
+                        <div>
+                            <span class="vault-spec-value">$2.5M+</span>
+                            <span class="vault-spec-label">Value</span>
+                        </div>
+                    </div>
+                    <div class="vault-actions">
+                        <a href="#" class="btn-premium">View Details</a>
+                        <a href="#concierge" class="btn-outline">Inquire</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- BMW M1 -->
+            <div class="vault-item reverse reveal">
+                <div class="vault-visual">
+                    <div class="vault-visual-inner">
+                        <i class="fas fa-gem"></i>
+                        <span>BMW M1</span>
+                    </div>
+                    <div class="vault-tag">Legendary</div>
+                </div>
+                <div class="vault-details">
+                    <p class="vault-label">The Original M Car</p>
+                    <h3 class="vault-name">BMW M1</h3>
+                    <div class="vault-line"></div>
+                    <p class="vault-text">
+                        The genesis of BMW M. Designed by Giorgetto Giugiaro, powered by a 
+                        masterpiece of an engine, and built with Lamborghini involvement.
+                    </p>
+                    <div class="vault-specs">
+                        <div>
+                            <span class="vault-spec-value">1978</span>
+                            <span class="vault-spec-label">Year</span>
+                        </div>
+                        <div>
+                            <span class="vault-spec-value">273 hp</span>
+                            <span class="vault-spec-label">Power</span>
+                        </div>
+                        <div>
+                            <span class="vault-spec-value">453</span>
+                            <span class="vault-spec-label">Units Made</span>
+                        </div>
+                        <div>
+                            <span class="vault-spec-value">$750K+</span>
+                            <span class="vault-spec-label">Value</span>
+                        </div>
+                    </div>
+                    <div class="vault-actions">
+                        <a href="#" class="btn-premium">View Details</a>
+                        <a href="#concierge" class="btn-outline">Inquire</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MARQUEE SECTION ==================== -->
+    <div class="marquee-section">
+        <div class="marquee-track">
+            <div class="marquee-content">
+                <span>BMW M3 CSL</span>
+                <span class="marquee-dot">•</span>
+                <span>Porsche 911 Turbo S</span>
+                <span class="marquee-dot">•</span>
+                <span>Mercedes 300SL Gullwing</span>
+                <span class="marquee-dot">•</span>
+                <span>Toyota Supra MK4</span>
+                <span class="marquee-dot">•</span>
+                <span>BMW M5 E39</span>
+                <span class="marquee-dot">•</span>
+                <span>Porsche Carrera GT</span>
+                <span class="marquee-dot">•</span>
+                <span>Mercedes SLS AMG</span>
+                <span class="marquee-dot">•</span>
+                <span>Supra MK3 Turbo A</span>
+            </div>
+            <div class="marquee-content">
+                <span>BMW M3 CSL</span>
+                <span class="marquee-dot">•</span>
+                <span>Porsche 911 Turbo S</span>
+                <span class="marquee-dot">•</span>
+                <span>Mercedes 300SL Gullwing</span>
+                <span class="marquee-dot">•</span>
+                <span>Toyota Supra MK4</span>
+                <span class="marquee-dot">•</span>
+                <span>BMW M5 E39</span>
+                <span class="marquee-dot">•</span>
+                <span>Porsche Carrera GT</span>
+                <span class="marquee-dot">•</span>
+                <span>Mercedes SLS AMG</span>
+                <span class="marquee-dot">•</span>
+                <span>Supra MK3 Turbo A</span>
             </div>
         </div>
     </div>
 
-    <!-- ============================================================
-    FOOTER
-    ============================================================ -->
+    <!-- ==================== SHOWROOM SECTION ==================== -->
+    <section class="showroom" id="showroom">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Latest Arrivals</div>
+                <h2 class="section-title">The Showroom</h2>
+            </div>
+            
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All Vehicles</button>
+                <button class="filter-btn" data-filter="porsche">Porsche</button>
+                <button class="filter-btn" data-filter="bmw">BMW</button>
+                <button class="filter-btn" data-filter="mercedes">Mercedes</button>
+                <button class="filter-btn" data-filter="supra">Supra</button>
+            </div>
+            
+            <div class="vehicles-grid">
+                <!-- Porsche 911 Turbo S -->
+                <div class="vehicle-card reveal" data-category="porsche">
+                    <div class="vehicle-img">
+                        <div class="vehicle-img-inner">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="vehicle-tag">Just Arrived</div>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3 class="vehicle-name">Porsche 911 Turbo S</h3>
+                        <p class="vehicle-year">2024 • 1,200 miles</p>
+                        <div class="vehicle-mini-specs">
+                            <span>640 hp</span>
+                            <span>2.6s 0-60</span>
+                            <span>205 mph</span>
+                        </div>
+                        <div class="vehicle-price">$285,000</div>
+                    </div>
+                </div>
+                
+                <!-- BMW M4 CSL -->
+                <div class="vehicle-card reveal" data-category="bmw">
+                    <div class="vehicle-img">
+                        <div class="vehicle-img-inner">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="vehicle-tag">Rare Find</div>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3 class="vehicle-name">BMW M4 CSL</h3>
+                        <p class="vehicle-year">2024 • 150 miles</p>
+                        <div class="vehicle-mini-specs">
+                            <span>543 hp</span>
+                            <span>3.4s 0-60</span>
+                            <span>191 mph</span>
+                        </div>
+                        <div class="vehicle-price">$165,000</div>
+                    </div>
+                </div>
+                
+                <!-- Mercedes-AMG GT Black Series -->
+                <div class="vehicle-card reveal" data-category="mercedes">
+                    <div class="vehicle-img">
+                        <div class="vehicle-img-inner">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="vehicle-tag">Limited</div>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3 class="vehicle-name">AMG GT Black Series</h3>
+                        <p class="vehicle-year">2023 • 500 miles</p>
+                        <div class="vehicle-mini-specs">
+                            <span>720 hp</span>
+                            <span>3.1s 0-60</span>
+                            <span>202 mph</span>
+                        </div>
+                        <div class="vehicle-price">$385,000</div>
+                    </div>
+                </div>
+                
+                <!-- Toyota Supra MK4 -->
+                <div class="vehicle-card reveal" data-category="supra">
+                    <div class="vehicle-img">
+                        <div class="vehicle-img-inner">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="vehicle-tag">Collector</div>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3 class="vehicle-name">Toyota Supra MK4 Turbo</h3>
+                        <p class="vehicle-year">1997 • 28,000 miles</p>
+                        <div class="vehicle-mini-specs">
+                            <span>320 hp</span>
+                            <span>4.9s 0-60</span>
+                            <span>155 mph</span>
+                        </div>
+                        <div class="vehicle-price">$185,000</div>
+                    </div>
+                </div>
+
+                <!-- Porsche 911 GT3 -->
+                <div class="vehicle-card reveal" data-category="porsche">
+                    <div class="vehicle-img">
+                        <div class="vehicle-img-inner">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="vehicle-tag">New</div>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3 class="vehicle-name">Porsche 911 GT3</h3>
+                        <p class="vehicle-year">2024 • 800 miles</p>
+                        <div class="vehicle-mini-specs">
+                            <span>502 hp</span>
+                            <span>3.2s 0-60</span>
+                            <span>199 mph</span>
+                        </div>
+                        <div class="vehicle-price">$225,000</div>
+                    </div>
+                </div>
+
+                <!-- BMW M5 CS -->
+                <div class="vehicle-card reveal" data-category="bmw">
+                    <div class="vehicle-img">
+                        <div class="vehicle-img-inner">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="vehicle-tag">Premium</div>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3 class="vehicle-name">BMW M5 CS</h3>
+                        <p class="vehicle-year">2023 • 3,000 miles</p>
+                        <div class="vehicle-mini-specs">
+                            <span>627 hp</span>
+                            <span>2.9s 0-60</span>
+                            <span>190 mph</span>
+                        </div>
+                        <div class="vehicle-price">$155,000</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="showroom-cta">
+                <a href="#" class="btn-premium">
+                    View Full Inventory
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONCIERGE SECTION ==================== -->
+    <section class="concierge" id="concierge">
+        <div class="container">
+            <div class="concierge-grid">
+                <div class="reveal">
+                    <div class="section-label" style="justify-content: flex-start;">
+                        <span style="margin:0;">VIP Services</span>
+                    </div>
+                    <h2 class="section-title" style="text-align:left;">Darxzin Concierge</h2>
+                    <p class="concierge-text">
+                        Experience white-glove service tailored to the most discerning collectors. 
+                        From private viewings to global shipping, we handle every detail with 
+                        the utmost discretion and professionalism.
+                    </p>
+                    <div class="concierge-list">
+                        <div class="concierge-list-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Private Showroom Viewings</span>
+                        </div>
+                        <div class="concierge-list-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Global Shipping & Logistics</span>
+                        </div>
+                        <div class="concierge-list-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Trade-In & Consignment</span>
+                        </div>
+                        <div class="concierge-list-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Financing & Insurance Solutions</span>
+                        </div>
+                        <div class="concierge-list-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Authentication & Documentation</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="concierge-form-wrap reveal">
+                    <h3 class="concierge-form-title">Begin Your Journey</h3>
+                    <form id="conciergeForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="Full Name *" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email Address *" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Phone Number">
+                        </div>
+                        <div class="form-group">
+                            <select required>
+                                <option value="">Select Your Interest *</option>
+                                <option value="purchase">Vehicle Purchase</option>
+                                <option value="consignment">Consignment</option>
+                                <option value="test-drive">Test Drive</option>
+                                <option value="shipping">Global Shipping</option>
+                                <option value="private-viewing">Private Viewing</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Tell us about your requirements and the vehicles you're interested in..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-premium btn-full">
+                            <span>Submit Inquiry</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
     <footer class="footer">
         <div class="container">
-            <p>
-                <span class="gold">ELITE AUTO</span> — A digital showroom for
-                BMW &amp; Mercedes‑Benz. <br />
-                Crafted with precision · © 2026
-            </p>
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>
+                        <span class="logo-text">DARXZIN</span>
+                        <span class="logo-accent">MOTORS</span>
+                    </h3>
+                    <p>Curating automotive excellence for discerning collectors worldwide. Est. 2024.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Collections</h4>
+                    <ul>
+                        <li><a href="#">BMW</a></li>
+                        <li><a href="#">Mercedes-Benz</a></li>
+                        <li><a href="#">Toyota Supra</a></li>
+                        <li><a href="#">Porsche</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Private Viewings</a></li>
+                        <li><a href="#">Global Shipping</a></li>
+                        <li><a href="#">Consignment</a></li>
+                        <li><a href="#">Financing</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p>Geneva, Switzerland</p>
+                    <p>Dubai, UAE</p>
+                    <p>Monaco, MC</p>
+                    <p class="footer-email">concierge@darxzinmotors.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Darxzin Motors. All rights reserved.</p>
+                <p class="footer-tagline">Curated Excellence in Automotive Artistry</p>
+            </div>
         </div>
     </footer>
 
-    <!-- ============================================================
-    JAVASCRIPT — ES6+ Vanilla
-    ============================================================ -->
+    <!-- ==================== SCRIPTS ==================== -->
     <script>
-        // ============================================================
-        // DATA — BMW & Mercedes-Benz Model Database
-        // ============================================================
-        const MODEL_DATA = [{
-            id: 'bmw-m3',
-            brand: 'bmw',
-            name: 'M3',
-            fullName: 'BMW M3 Competition',
-            category: 'sedan',
-            price: '$78,900',
-            image: 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800&h=500&fit=crop&crop=center',
-            gallery: [
-                'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&h=400&fit=crop&crop=center'
-            ],
-            specs: { hp: '503 hp', torque: '479 lb-ft', '0-60': '3.4 sec', topSpeed: '180 mph',
-                drivetrain: 'AWD', transmission: '8‑speed M Steptronic' },
-            description: 'The BMW M3 Competition delivers race-bred performance with everyday usability. Its 3.0L twin-turbo inline-6 roars with 503 hp, while the M xDrive system ensures tenacious grip. Carbon fiber accents and a driver-focused cockpit make every journey a visceral experience.'
-        }, {
-            id: 'bmw-m4',
-            brand: 'bmw',
-            name: 'M4',
-            fullName: 'BMW M4 Competition Coupé',
-            category: 'coupe',
-            price: '$84,300',
-            image: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&h=500&fit=crop&crop=center',
-            gallery: [
-                'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=600&h=400&fit=crop&crop=center'
-            ],
-            specs: { hp: '503 hp', torque: '479 lb-ft', '0-60': '3.4 sec', topSpeed: '180 mph',
-                drivetrain: 'RWD / AWD', transmission: '8‑speed M Steptronic' },
-            description: 'The M4 Competition is a sculpted masterpiece of aerodynamic aggression. With its wide stance, carbon roof, and 503 hp twin-turbo inline-6, it devours corners and highways alike. The optional M xDrive delivers all-weather supercar performance.'
-        }, {
-            id: 'bmw-i7',
-            brand: 'bmw',
-            name: 'i7',
-            fullName: 'BMW i7 xDrive60',
-            category: 'electric',
-            price: '$119,000',
-            image: 'https://images.unsplash.com/photo-1614200187524-dc4b892acf16?w=800&h=500&fit=crop&crop=center',
-            gallery: [
-                'https://images.unsplash.com/photo-1614200187524-dc4b892acf16?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&h=400&fit=crop&crop=center'
-            ],
-            specs: { hp: '536 hp', torque: '549 lb-ft', '0-60': '4.5 sec', topSpeed: '149 mph',
-                drivetrain: 'AWD', transmission: 'Single‑speed' },
-            description: 'The BMW i7 redefines electric luxury. With a 101.7 kWh battery, it delivers 536 hp and a serene, whisper-quiet cabin. The 31.3″ 8K Theatre Screen and glass roof create a lounge-like atmosphere, while the 300+ mile range makes every journey effortless.'
-        }, {
-            id: 'bmw-x5m',
-            brand: 'bmw',
-            name: 'X5 M',
-            fullName: 'BMW X5 M Competition',
-            category: 'suv',
-            price: '$110,000',
-            image: 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=800&h=500&fit=crop&crop=center',
-            gallery: [
-                'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=600&h=400&fit=crop&crop=center'
-            ],
-            specs: { hp: '617 hp', torque: '553 lb-ft', '0-60': '3.7 sec', topSpeed: '177 mph',
-                drivetrain: 'AWD', transmission: '8‑speed M Steptronic' },
-            description: 'The X5 M Competition is an SAV with supercar soul. Its 4.4L twin-turbo V8 produces 617 hp, launching it to 60 mph in just 3.7 seconds. Yet it remains a spacious luxury SUV with M-specific chassis tuning for unrivaled driving dynamics.'
-        }, {
-            id: 'bmw-m5',
-            brand: 'bmw',
-            name: 'M5',
-            fullName: 'BMW M5 Competition',
-            category: 'sedan',
-            price: '$103,000',
-            image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&h=500&fit=crop&crop=center',
-            gallery: [
-                'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=600&h=400&fit=crop&crop=center'
-            ],
-            specs: { hp: '617 hp', torque: '553 lb-ft', '0-60': '3.4 sec', topSpeed: '190 mph',
-                drivetrain: 'AWD', transmission: '8‑speed M Steptronic' },
-            description: 'The M5 Competition is the ultimate sports sedan. With 617 hp from its twin-turbo V8 and an M xDrive system that can switch to pure RWD, it offers brutal acceleration and surgical handling — all while coddling you in Nappa leather and high-tech luxury.'
-        }, {
-            id: 'bmw-x7',
-            brand: 'bmw',
-            name: 'X7',
-            fullName: 'BMW X7 M60i',
-            category: 'suv',
-            price: '$98,000',
-            image: 'https://images.unsplash.com/photo-1616422363868-69cd7421db43?w=800&h=500&fit=crop&crop=center',
-            gallery: [
-                'https://images.unsplash.com/photo-1616422363868-69cd7421db43?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=600&h=400&fit=crop&crop=center'
-            ],
-            specs: { hp: '523 hp', torque: '553 lb-ft', '0-60': '4.5 sec', topSpeed: '155 mph',
-                drivetrain: 'AWD', transmission: '8‑speed Steptronic' },
-            description: 'The BMW X7 M60i commands the road with presence and power. Its V8 engine and air suspension deliver a silky ride, while the three-row cabin offers opulent space for seven. A crystal glass shifter and panoramic Sky Lounge roof elevate every drive.'
-        }, {
-            id: 'bmw-ix',
-            brand: 'bmw',
-            name: 'iX',
-            fullName: 'BMW iX M60',
-            category: 'electric',
-            price: '$108,000',
-            image: 'https://images.unsplash.com/photo-1632236045256-e654f4f6a789?w=800&h=500&fit=crop&crop=center',
-            gallery: [
-                'https://images.unsplash.com/photo-1632236045256-e654f4f6a789?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1614200187524-dc4b892acf16?w=600&h=400&fit=crop&crop=center'
-            ],
-            specs: { hp: '610 hp', torque: '811 lb-ft', '0-60': '3.6 sec', topSpeed: '155 mph',
-                drivetrain: 'AWD', transmission: 'Single‑speed' },
-            description: 'The iX M60 is BMW’s electric performance flagship. With 610 hp and 811 lb-ft of instant torque, it accelerates like a supercar but delivers zero-emission luxury. The curved display, sustainable materials, and air suspension create a futuristic sanctuary.'
-        }, {
-            id: 'bmw-z4',
-            brand: 'bmw',
-            name: 'Z4',
-            fullName: 'BMW Z4 M40i',
-            category: 'roadster',
-            price: '$64,000',
-            image: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&h=500&fit=crop&crop=center',
-            gallery: [
-                'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=600&h=400&fit=crop&crop=center'
-            ],
-            specs: { hp: '382 hp', torque: '369 lb-ft', '0-60': '4.0 sec', topSpeed: '155 mph',
-                drivetrain: 'RWD', transmission: '8‑speed Steptronic' },
-            description: 'The Z4 M40i is a purebred roadster with a 3.0L twin-turbo inline-6. Its fabric top drops in 10 seconds, revealing a world of open-air exhilaration. With near-perfect 50:50 weight distribution, it delivers the classic rear‑wheel‑drive thrill.'
-        }, {
-            id: 'mercedes-sclass',
-            brand: 'mercedes',
-            name: 'S‑Class',
-            fullName: 'Mercedes‑Benz S 580',
-            category: 'sedan',
-            price: '$117,000',
-            image: 'https://images.unsplash.com/photo-1622195256280-4f5f3f501b14?w=800&h=500&fit=crop&crop=center',
-            gallery: [
-                'https://images.unsplash.com/photo-1622195256280-4f5f3f501b14?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=600&h=400&fit=crop&crop=center'
-            ],
-            specs: { hp: '496 hp', torque: '516 lb-ft', '0-60': '4.4 sec', topSpeed: '155 mph',
-                drivetrain: 'AWD', transmission: '9‑speed G‑TRONIC' },
-            description: 'The S‑Class is the benchmark of automotive luxury. Its 4.0L V8 with EQ Boost delivers silky power, while the MBUX Hyperscreen and 31-speaker Burmester 4D sound system create a sensory haven. Every surface, from the leather to the open-pore wood, exudes craftsmanship.'
-        }, {
-            id: 'mercedes-gwagen',
-            brand: 'mercedes',
-            name: 'G‑Wagon',
-            fullName: 'Mercedes‑Benz G 63 AMG',
-            category: 'suv',
-            price: '$180,000',
-            image: 'https://images.unsplash.com/photo-1520034475321-cbe63696469a?w=800&h=500&fit=crop&crop=center',
-            gallery: [
-                'https://images.unsplash.com/photo-1520034475321-cbe63696469a?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1622195256280-4f5f3f501b14?w=600&h=400&fit=crop&crop=center'
-            ],
-            specs: { hp: '577 hp', torque: '627 lb-ft', '0-60': '4.4 sec', topSpeed: '149 mph',
-                drivetrain: 'AWD', transmission: '9‑speed AMG SPEEDSHIFT' },
-            description: 'The G 63 AMG is an icon reimagined. Its handcrafted 4.0L V8 produces 577 hp, while the off-road abilities remain legendary with three locking differentials. Inside, it’s a modern luxury suite with diamond-stitched Nappa leather and a 12.3″ infotainment display.'
-        }, {
-            id: 'mercedes-amggt',
-            brand: 'mercedes',
-            name: 'AMG GT',
-            fullName: 'Mercedes‑AMG GT 63',
-            category: 'coupe',
-            price: '$142,000',
-            image: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&h=500&fit=crop&crop=center',
-            gallery: [
-                'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1622195256280-4f5f3f501b14?w=600&h=400&fit=crop&crop=center'
-            ],
-            specs: { hp: '577 hp', torque: '590 lb-ft', '0-60': '3.5 sec', topSpeed: '195 mph',
-                drivetrain: 'AWD', transmission: '9‑speed AMG SPEEDSHIFT' },
-            description: 'The AMG GT 63 is a four-door coupé that blurs the line between sports car and luxury sedan. With 577 hp from its V8, it sprints to 60 mph in 3.5 seconds. Active aerodynamics and AMG Ride Control ensure it handles like a thoroughbred.'
-        }, {
-            id: 'mercedes-eqs',
-            brand: 'mercedes',
-            name: 'EQS',
-            fullName: 'Mercedes‑Benz EQS 580',
-            category: 'electric',
-            price: '$109,000',
-            image: 'https://images.unsplash.com/photo-1614200187524-dc4b892acf16?w=800&h=500&fit=crop&crop=center',
-            gallery: [
-                'https://images.unsplash.com/photo-1614200187524-dc4b892acf16?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1622195256280-4f5f3f501b14?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&h=400&fit=crop&crop=center'
-            ],
-            specs: { hp: '516 hp', torque: '631 lb-ft', '0-60': '4.1 sec', topSpeed: '130 mph',
-                drivetrain: 'AWD', transmission: 'Single‑speed' },
-            description: 'The EQS is the electric S‑Class. Its 107.8 kWh battery delivers over 340 miles of range, while the 56‑inch Hyperscreen transforms the cockpit into a digital art gallery. The EQS glides in near-silence, with advanced rear-axle steering for effortless maneuverability.'
-        }, {
-            id: 'mercedes-cclass',
-            brand: 'mercedes',
-            name: 'C‑Class',
-            fullName: 'Mercedes‑Benz C 300',
-            category: 'sedan',
-            price: '$48,000',
-            image: 'https://images.unsplash.com/photo-1622195256280-4f5f3f501b14?w=800&h=500&fit=crop&crop=center',
-            gallery: [
-                'https://images.unsplash.com/photo-1622195256280-4f5f3f501b14?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=600&h=400&fit=crop&crop=center'
-            ],
-            specs: { hp: '255 hp', torque: '295 lb-ft', '0-60': '5.9 sec', topSpeed: '149 mph',
-                drivetrain: 'RWD / AWD', transmission: '9‑speed G‑TRONIC' },
-            description: 'The C‑Class distills S‑Class luxury into a more agile package. With a 2.0L turbocharged engine and 48V mild hybrid, it delivers efficiency and refinement. The portrait-oriented central display and quilted leather seats create a modern, tech-forward cabin.'
-        }, {
-            id: 'mercedes-gle',
-            brand: 'mercedes',
-            name: 'GLE',
-            fullName: 'Mercedes‑Benz GLE 450',
-            category: 'suv',
-            price: '$67,000',
-            image: 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=800&h=500&fit=crop&crop=center',
-            gallery: [
-                'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1520034475321-cbe63696469a?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1622195256280-4f5f3f501b14?w=600&h=400&fit=crop&crop=center'
-            ],
-            specs: { hp: '362 hp', torque: '369 lb-ft', '0-60': '5.5 sec', topSpeed: '130 mph',
-                drivetrain: 'AWD', transmission: '9‑speed G‑TRONIC' },
-            description: 'The GLE 450 blends SUV practicality with Mercedes luxury. Its 3.0L inline-6 with EQ Boost delivers 362 hp, while the AIRMATIC air suspension provides a cloud-like ride. The optional third-row seating and MBUX voice control make it family-ready and future-proof.'
-        }, {
-            id: 'mercedes-eqb',
-            brand: 'mercedes',
-            name: 'EQB',
-            fullName: 'Mercedes‑Benz EQB 350',
-            category: 'electric',
-            price: '$61,000',
-            image: 'https://images.unsplash.com/photo-1614200187524-dc4b892acf16?w=800&h=500&fit=crop&crop=center',
-            gallery: [
-                'https://images.unsplash.com/photo-1614200187524-dc4b892acf16?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1622195256280-4f5f3f501b14?w=600&h=400&fit=crop&crop=center'
-            ],
-            specs: { hp: '288 hp', torque: '384 lb-ft', '0-60': '5.9 sec', topSpeed: '124 mph',
-                drivetrain: 'AWD', transmission: 'Single‑speed' },
-            description: 'The EQB 350 is a compact electric SUV with seating for up to seven. Its 66.5 kWh battery provides a 220‑mile range, while the 288 hp dual-motor setup delivers confident all‑weather performance. The boxy design maximizes interior space and cargo versatility.'
-        }, {
-            id: 'mercedes-sl',
-            brand: 'mercedes',
-            name: 'SL',
-            fullName: 'Mercedes‑AMG SL 63',
-            category: 'roadster',
-            price: '$141,000',
-            image: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&h=500&fit=crop&crop=center',
-            gallery: [
-                'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=600&h=400&fit=crop&crop=center',
-                'https://images.unsplash.com/photo-1622195256280-4f5f3f501b14?w=600&h=400&fit=crop&crop=center'
-            ],
-            specs: { hp: '577 hp', torque: '590 lb-ft', '0-60': '3.5 sec', topSpeed: '195 mph',
-                drivetrain: 'AWD', transmission: '9‑speed AMG SPEEDSHIFT' },
-            description: 'The SL 63 is a legend reborn. With a 4.0L V8 producing 577 hp and a lightweight fabric roof that stows in 15 seconds, it offers pure open‑air exhilaration. The 2+2 seating makes it unexpectedly practical, while AMG Active Ride Control ensures razor‑sharp handling.'
-        }];
-
-        // ============================================================
-        // STATE
-        // ============================================================
-        let currentBrand = 'bmw';
-        let currentFilter = 'all';
-        let filteredModels = [];
-        let selectedModel = null;
-
-        // ============================================================
-        // DOM REFS
-        // ============================================================
-        const brandBtns = document.querySelectorAll('.brand-btn');
-        const brandDot = document.getElementById('brandDot');
-        const brandLabel = document.getElementById('brandLabel');
-        const brandTitle = document.getElementById('brandTitle');
-        const modelCount = document.getElementById('modelCount');
-        const modelGrid = document.getElementById('modelGrid');
-        const filterTabs = document.querySelectorAll('.filter-tab');
-        const modalOverlay = document.getElementById('detailModal');
-        const modalBox = document.getElementById('modalBox');
-        const modalContent = document.getElementById('modalContent');
-        const modalClose = document.getElementById('modalClose');
-        const scrollToModels = document.getElementById('scrollToModels');
-        const toggleBrandBtn = document.getElementById('toggleBrandBtn');
-        const header = document.getElementById('header');
-
-        // ============================================================
-        // HELPERS
-        // ============================================================
-        function getBrandLabel(brand) {
-            return brand === 'bmw' ? 'BMW · M‑Power' : 'Mercedes‑Benz · AMG';
-        }
-
-        function getBrandTitle(brand) {
-            return brand === 'bmw' ? 'BMW' : 'Mercedes‑Benz';
-        }
-
-        function getBrandDotClass(brand) {
-            return brand === 'bmw' ? 'bmw-dot' : 'mercedes-dot';
-        }
-
-        function getBrandBadgeClass(brand) {
-            return brand === 'bmw' ? 'bmw-badge' : 'mercedes-badge';
-        }
-
-        function getBrandFilterClass(brand) {
-            return brand === 'bmw' ? 'bmw-filter' : 'mercedes-filter';
-        }
-
-        function getBrandColor(brand) {
-            return brand === 'bmw' ? 'var(--bmw-blue)' : 'var(--gold)';
-        }
-
-        function getFilteredModels() {
-            let result = MODEL_DATA.filter(m => m.brand === currentBrand);
-            if (currentFilter !== 'all') {
-                result = result.filter(m => m.category === currentFilter);
-            }
-            return result;
-        }
-
-        // ============================================================
-        // RENDER
-        // ============================================================
-        function renderModels() {
-            filteredModels = getFilteredModels();
-            modelCount.textContent = filteredModels.length;
-
-            if (filteredModels.length === 0) {
-                modelGrid.innerHTML = `
-                        <div class="no-results">
-                            <h3>No models found</h3>
-                            <p>Try adjusting the filter for this brand.</p>
-                        </div>
-                    `;
-                return;
-            }
-
-            modelGrid.innerHTML = filteredModels.map((model, idx) => `
-                    <div class="model-card" data-id="${model.id}" style="animation: fadeUp 0.5s ease ${idx * 0.06}s both;">
-                        <div class="card-image">
-                            <img src="${model.image}" alt="${model.fullName}" loading="lazy" />
-                            <span class="card-badge ${getBrandBadgeClass(model.brand)}">${model.brand === 'bmw' ? 'M‑Power' : 'AMG'}</span>
-                        </div>
-                        <div class="card-body">
-                            <h3>${model.name}</h3>
-                            <div class="subtitle">${model.fullName}</div>
-                            <div class="spec-strip">
-                                <span>⚡ <strong>${model.specs.hp}</strong></span>
-                                <span>📏 <strong>${model.specs['0-60']}</strong></span>
-                                <span>🏁 <strong>${model.specs.topSpeed}</strong></span>
-                            </div>
-                            <div class="price-tag">${model.price}</div>
-                        </div>
-                    </div>
-                `).join('');
-
-            // Attach click listeners to cards
-            document.querySelectorAll('.model-card').forEach(card => {
-                card.addEventListener('click', () => {
-                    const id = card.dataset.id;
-                    const model = MODEL_DATA.find(m => m.id === id);
-                    if (model) openModal(model);
-                });
-            });
-        }
-
-        function updateBrandUI() {
-            // Brand toggle buttons
-            brandBtns.forEach(btn => {
-                const brand = btn.dataset.brand;
-                btn.classList.toggle('active', brand === currentBrand);
-                btn.classList.toggle('bmw', brand === 'bmw');
-                btn.classList.toggle('mercedes', brand === 'mercedes');
-            });
-
-            // Indicator
-            brandDot.className = `dot ${getBrandDotClass(currentBrand)}`;
-            brandLabel.textContent = getBrandLabel(currentBrand);
-            brandTitle.textContent = getBrandTitle(currentBrand);
-
-            // Filter tabs brand accent
-            filterTabs.forEach(tab => {
-                tab.classList.remove('bmw-filter', 'mercedes-filter');
-                if (tab.classList.contains('active')) {
-                    tab.classList.add(getBrandFilterClass(currentBrand));
-                }
-            });
-
-            // Hero highlight color
-            document.querySelector('.hero h1 .highlight').style.background =
-                `linear-gradient(135deg, ${getBrandColor(currentBrand)}, ${currentBrand === 'bmw' ? '#6ab0ff' : '#e8d5a3'})`;
-            document.querySelector('.hero h1 .highlight').style.webkitBackgroundClip = 'text';
-            document.querySelector('.hero h1 .highlight').style.webkitTextFillColor = 'transparent';
-
-            // Toggle button text
-            toggleBrandBtn.textContent =
-                `Switch to ${currentBrand === 'bmw' ? 'Mercedes‑Benz' : 'BMW'}`;
-
-            renderModels();
-        }
-
-        // ============================================================
-        // MODAL
-        // ============================================================
-        function openModal(model) {
-            selectedModel = model;
-            const isBMW = model.brand === 'bmw';
-            const color = isBMW ? 'var(--bmw-blue)' : 'var(--gold)';
-            const colorClass = isBMW ? 'blue' : 'gold';
-
-            const specsHTML = Object.entries(model.specs).map(([key, val]) => `
-                    <div class="spec-item">
-                        <div class="label">${key}</div>
-                        <div class="value ${colorClass}">${val}</div>
-                    </div>
-                `).join('');
-
-            const galleryHTML = model.gallery.map(url => `
-                    <img src="${url}" alt="${model.fullName}" loading="lazy" />
-                `).join('');
-
-            modalContent.innerHTML = `
-                    <img class="modal-image" src="${model.image}" alt="${model.fullName}" />
-                    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
-                        <div>
-                            <div class="modal-title">${model.fullName}</div>
-                            <div class="modal-sub">${model.category.charAt(0).toUpperCase() + model.category.slice(1)} · ${model.price}</div>
-                        </div>
-                        <span style="padding:4px 16px;border-radius:30px;background:${color}22;border:1px solid ${color}44;color:${color};font-size:0.7rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;">
-                            ${isBMW ? 'M‑Power' : 'AMG'}
-                        </span>
-                    </div>
-                    <p class="modal-desc">${model.description}</p>
-
-                    <div style="margin-top:8px;">
-                        <div style="font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--white-dim);font-weight:500;margin-bottom:10px;">Performance Specifications</div>
-                        <div class="spec-grid">${specsHTML}</div>
-                    </div>
-
-                    <div style="margin-top:20px;">
-                        <div style="font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--white-dim);font-weight:500;margin-bottom:10px;">Gallery</div>
-                        <div class="modal-gallery-images">${galleryHTML}</div>
-                    </div>
-                `;
-
-            modalOverlay.classList.add('open');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal() {
-            modalOverlay.classList.remove('open');
-            document.body.style.overflow = '';
-            setTimeout(() => { modalContent.innerHTML = ''; }, 400);
-        }
-
-        // ============================================================
-        // EVENTS
-        // ============================================================
-
-        // Brand toggle
-        brandBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const brand = btn.dataset.brand;
-                if (brand === currentBrand) return;
-                currentBrand = brand;
-                currentFilter = 'all';
-                filterTabs.forEach(t => t.classList.remove('active'));
-                filterTabs[0].classList.add('active');
-                filterTabs[0].classList.add(getBrandFilterClass(currentBrand));
-                updateBrandUI();
-            });
-        });
-
-        // Filter tabs
-        filterTabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                filterTabs.forEach(t => {
-                    t.classList.remove('active', 'bmw-filter', 'mercedes-filter');
-                });
-                tab.classList.add('active');
-                tab.classList.add(getBrandFilterClass(currentBrand));
-                currentFilter = tab.dataset.filter;
-                renderModels();
-            });
-        });
-
-        // Modal close
-        modalClose.addEventListener('click', closeModal);
-        modalOverlay.addEventListener('click', (e) => {
-            if (e.target === modalOverlay) closeModal();
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeModal();
-        });
-
-        // Scroll to models
-        scrollToModels.addEventListener('click', () => {
-            document.getElementById('modelsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-
-        // Toggle brand button (hero)
-        toggleBrandBtn.addEventListener('click', () => {
-            const next = currentBrand === 'bmw' ? 'mercedes' : 'bmw';
-            currentBrand = next;
-            currentFilter = 'all';
-            filterTabs.forEach(t => t.classList.remove('active'));
-            filterTabs[0].classList.add('active');
-            filterTabs[0].classList.add(getBrandFilterClass(currentBrand));
-            updateBrandUI();
-            // scroll to models after a beat
-            setTimeout(() => {
-                document.getElementById('modelsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 300);
-        });
-
-        // Header scroll shadow
-        let lastScroll = 0;
+        // ============================================
+        // NAVIGATION
+        // ============================================
+        const navbar = document.getElementById('navbar');
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        // Scroll effect
         window.addEventListener('scroll', () => {
-            const y = window.scrollY;
-            header.classList.toggle('scrolled', y > 80);
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            updateActiveSection();
         });
-
-        // ============================================================
-        // KEYFRAMES (injected)
-        // ============================================================
-        const styleSheet = document.createElement('style');
-        styleSheet.textContent = `
-                @keyframes fadeUp {
-                    from { opacity: 0; transform: translateY(30px); }
-                    to { opacity: 1; transform: translateY(0); }
+        
+        // Mobile menu toggle
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+        
+        // Close menu on link click
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
-            `;
-        document.head.appendChild(styleSheet);
-
-        // ============================================================
-        // INIT
-        // ============================================================
-        updateBrandUI();
-
-        console.log('🚗 DARXZIN AUTO · BMW & Mercedes-Benz Showroom');
-        console.log(`📦 ${MODEL_DATA.length} models loaded across both brands.`);
+            });
+        });
+        
+        // Active section detection
+        function updateActiveSection() {
+            const sections = document.querySelectorAll('section[id]');
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        // ============================================
+        // HERO SLIDER
+        // ============================================
+        const slides = document.querySelectorAll('.hero-slide');
+        const indicators = document.querySelectorAll('.indicator');
+        let currentSlide = 0;
+        let slideInterval;
+        
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            indicators.forEach(ind => ind.classList.remove('active'));
+            slides[index].classList.add('active');
+            indicators[index].classList.add('active');
+            currentSlide = index;
+        }
+        
+        function nextSlide() {
+            const next = (currentSlide + 1) % slides.length;
+            showSlide(next);
+        }
+        
+        indicators.forEach(indicator => {
+            indicator.addEventListener('click', () => {
+                const index = parseInt(indicator.getAttribute('data-slide'));
+                showSlide(index);
+                resetInterval();
+            });
+        });
+        
+        function startInterval() {
+            slideInterval = setInterval(nextSlide, 6000);
+        }
+        
+        function resetInterval() {
+            clearInterval(slideInterval);
+            startInterval();
+        }
+        
+        startInterval();
+        
+        // ============================================
+        // SCROLL REVEAL ANIMATIONS
+        // ============================================
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        });
+        
+        revealElements.forEach(element => {
+            revealObserver.observe(element);
+        });
+        
+        // ============================================
+        // SHOWROOM FILTER
+        // ============================================
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const vehicleCards = document.querySelectorAll('.vehicle-card');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.getAttribute('data-filter');
+                
+                vehicleCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                        card.style.animation = 'fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // ============================================
+        // FORM SUBMISSION
+        // ============================================
+        const conciergeForm = document.getElementById('conciergeForm');
+        
+        if (conciergeForm) {
+            conciergeForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = this.querySelector('input[type="text"]').value;
+                
+                // Show success message
+                const successMsg = document.createElement('div');
+                successMsg.style.cssText = `
+                    background: rgba(201, 169, 110, 0.15);
+                    border: 1px solid var(--gold);
+                    color: var(--gold);
+                    padding: 1rem;
+                    border-radius: 0.5rem;
+                    text-align: center;
+                    margin-top: 1rem;
+                    animation: fadeInUp 0.5s ease;
+                `;
+                successMsg.innerHTML = `
+                    <i class="fas fa-check-circle" style="font-size:1.5rem;margin-bottom:0.5rem;display:block;"></i>
+                    <strong>Thank you, ${name}!</strong><br>
+                    Our concierge team will contact you within 24 hours.
+                `;
+                
+                this.appendChild(successMsg);
+                this.reset();
+                
+                // Remove message after 5 seconds
+                setTimeout(() => {
+                    successMsg.style.opacity = '0';
+                    successMsg.style.transition = 'opacity 0.5s';
+                    setTimeout(() => successMsg.remove(), 500);
+                }, 5000);
+            });
+        }
+        
+        // ============================================
+        // MAGNETIC BUTTON EFFECT
+        // ============================================
+        document.querySelectorAll('.btn-premium, .btn-outline').forEach(button => {
+            button.addEventListener('mousemove', (e) => {
+                const rect = button.getBoundingClientRect();
+                const x = (e.clientX - rect.left - rect.width / 2) * 0.2;
+                const y = (e.clientY - rect.top - rect.height / 2) * 0.2;
+                button.style.transform = `translate(${x}px, ${y}px)`;
+            });
+            
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'translate(0, 0)';
+            });
+        });
+        
+        // ============================================
+        // CREATE PARTICLES FOR HERO
+        // ============================================
+        function createParticles(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            for (let i = 0; i < 25; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (4 + Math.random() * 6) + 's';
+                container.appendChild(particle);
+            }
+        }
+        
+        createParticles('particles1');
+        createParticles('particles2');
+        createParticles('particles3');
+        createParticles('particles4');
+        
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        console.log('%c🏎️ Darxzin Motors %c| %cCurated Excellence in Automotive Artistry',
+            'color: #C9A96E; font-size: 1.2em; font-weight: bold;',
+            'color: #FFFFFF;',
+            'color: #A3A3A3; font-style: italic;');
+        console.log('%c✨ Platform initialized successfully', 'color: #7A7A7A;');
     </script>
 </body>
 </html>
