@@ -10,6 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Orbitron:wght@400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
   <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com">
   </script>
@@ -55,6 +58,7 @@
             'glow': 'glow 2s ease-in-out infinite alternate',
             'float': 'float 6s ease-in-out infinite',
             'pulse-gold': 'pulseGold 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'spin-slow': 'spin 3s linear infinite',
           },
           keyframes: {
             glow: {
@@ -83,6 +87,63 @@
     
     body {
       transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+    
+    /* Futuristic Scroll Animations */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    
+    .scroll-reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .scroll-reveal-left {
+      opacity: 0;
+      transform: translateX(-100px);
+      transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    
+    .scroll-reveal-left.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    
+    .scroll-reveal-right {
+      opacity: 0;
+      transform: translateX(100px);
+      transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    
+    .scroll-reveal-right.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    
+    .scroll-scale {
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    
+    .scroll-scale.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+    
+    .scroll-rotate {
+      opacity: 0;
+      transform: rotateY(90deg);
+      transition: all 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    
+    .scroll-rotate.active {
+      opacity: 1;
+      transform: rotateY(0);
     }
     
     .glass-morphism {
@@ -127,12 +188,12 @@
     }
     
     .car-card {
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
     }
     
     .car-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 30px 60px -15px rgba(212, 175, 55, 0.3);
+      transform: translateY(-15px) scale(1.02);
+      box-shadow: 0 30px 60px -15px rgba(212, 175, 55, 0.4);
     }
     
     .advanced-btn {
@@ -266,6 +327,75 @@
         opacity: 1;
       }
     }
+
+    /* Particle effect for hero */
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: #d4af37;
+      border-radius: 50%;
+      animation: particleFloat 3s ease-in-out infinite;
+    }
+    
+    @keyframes particleFloat {
+      0%, 100% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    /* Glitch effect for headings */
+    .glitch-text {
+      position: relative;
+    }
+    
+    .glitch-text::before,
+    .glitch-text::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.8;
+    }
+    
+    .glitch-text::before {
+      animation: glitch 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+      color: #0ff;
+      z-index: -1;
+    }
+    
+    .glitch-text::after {
+      animation: glitch 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) reverse both infinite;
+      color: #f0f;
+      z-index: -2;
+    }
+    
+    @keyframes glitch {
+      0% {
+        transform: translate(0);
+      }
+      20% {
+        transform: translate(-3px, 3px);
+      }
+      40% {
+        transform: translate(-3px, -3px);
+      }
+      60% {
+        transform: translate(3px, 3px);
+      }
+      80% {
+        transform: translate(3px, -3px);
+      }
+      100% {
+        transform: translate(0);
+      }
+    }
   </style>
 </head>
 <body class="font-body transition-colors duration-300 dark:bg-dark-950 dark:text-white bg-gray-50 text-gray-900">
@@ -277,7 +407,7 @@
   <div id="welcomePage" class="fixed inset-0 z-[100] flex items-center justify-center welcome-overlay dark:bg-dark-950 bg-white">
     <div class="text-center space-y-8">
       <div class="animate-float">
-        <h1 class="font-display text-6xl md:text-8xl font-black gold-text mb-4">DARXZIN</h1>
+        <h1 class="font-display text-6xl md:text-8xl font-black gold-text mb-4 glitch-text" data-text="DARXZIN">DARXZIN</h1>
         <p class="font-elegant text-2xl md:text-3xl dark:text-gold-400 text-gold-600">MOTORS</p>
       </div>
       <div class="w-64 h-1 dark:bg-dark-800 bg-gray-200 rounded-full overflow-hidden mx-auto">
@@ -291,7 +421,7 @@
   <div id="mainContent" class="hidden">
     
     <!-- Navigation -->
-    <nav class="glass-morphism sticky top-0 z-[60] px-6 py-4">
+    <nav class="glass-morphism sticky top-0 z-[60] px-6 py-4 scroll-reveal">
       <div class="max-w-7xl mx-auto flex items-center justify-between">
         <div class="flex items-center space-x-8">
           <h1 class="font-display text-2xl font-bold gold-text">DARXZIN</h1>
@@ -323,15 +453,17 @@
     <!-- Hero Section with Background Image -->
     <section id="home" class="hero-section relative min-h-screen flex items-center justify-center overflow-hidden">
       <div class="hero-overlay"></div>
-      <div class="relative z-10 text-center px-4">
-        <h1 class="font-display text-6xl md:text-8xl font-black mb-6 gold-text animate-float drop-shadow-2xl">
+      <!-- Particles -->
+      <div id="particles" class="absolute inset-0 z-10"></div>
+      <div class="relative z-20 text-center px-4">
+        <h1 class="font-display text-6xl md:text-8xl font-black mb-6 gold-text animate-float drop-shadow-2xl scroll-reveal" data-text="DARXZIN MOTORS">
           DARXZIN MOTORS
         </h1>
-        <p class="text-xl md:text-2xl dark:text-gray-200 text-gray-800 mb-8 font-elegant drop-shadow-lg">
+        <p class="text-xl md:text-2xl dark:text-gray-200 text-gray-800 mb-8 font-elegant drop-shadow-lg scroll-reveal">
           Where Performance Meets Luxury
         </p>
         <button onclick="document.getElementById('inventory').scrollIntoView({behavior: 'smooth'})" 
-                class="advanced-btn gold-gradient text-black px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform shadow-2xl">
+                class="advanced-btn gold-gradient text-black px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform shadow-2xl scroll-scale">
           Explore Collection
         </button>
       </div>
@@ -339,10 +471,10 @@
 
     <!-- Inventory Section -->
     <section id="inventory" class="max-w-7xl mx-auto px-4 py-20">
-      <h2 class="font-display text-4xl font-bold text-center mb-12 gold-text">Performance Collection</h2>
+      <h2 class="font-display text-4xl font-bold text-center mb-12 gold-text scroll-reveal">Performance Collection</h2>
       
       <!-- Advanced Search & Filters -->
-      <div class="glass-morphism rounded-3xl p-6 md:p-8 mb-12 space-y-6 relative z-40">
+      <div class="glass-morphism rounded-3xl p-6 md:p-8 mb-12 space-y-6 relative z-40 scroll-reveal">
         <!-- Search Bar -->
         <div class="relative">
           <input type="text" id="searchInput" 
@@ -412,19 +544,19 @@
     <!-- About Section -->
     <section id="about" class="dark:bg-dark-900 bg-gray-100 py-20">
       <div class="max-w-7xl mx-auto px-4">
-        <h2 class="font-display text-4xl font-bold text-center mb-12 gold-text">About DARXZIN MOTORS</h2>
+        <h2 class="font-display text-4xl font-bold text-center mb-12 gold-text scroll-reveal">About DARXZIN MOTORS</h2>
         <div class="grid md:grid-cols-3 gap-8">
-          <div class="glass-morphism rounded-2xl p-8 text-center hover-lift">
+          <div class="glass-morphism rounded-2xl p-8 text-center hover-lift scroll-reveal-left">
             <div class="text-4xl mb-4">🏎️</div>
             <h3 class="font-display text-xl font-bold mb-4">Heritage</h3>
             <p class="dark:text-gray-400 text-gray-600">Founded in 2025, we curate the finest performance vehicles from legendary manufacturers worldwide.</p>
           </div>
-          <div class="glass-morphism rounded-2xl p-8 text-center hover-lift">
+          <div class="glass-morphism rounded-2xl p-8 text-center hover-lift scroll-scale">
             <div class="text-4xl mb-4">⚡</div>
             <h3 class="font-display text-xl font-bold mb-4">Performance</h3>
             <p class="dark:text-gray-400 text-gray-600">Every vehicle in our collection is tested and verified for peak performance and driving excellence.</p>
           </div>
-          <div class="glass-morphism rounded-2xl p-8 text-center hover-lift">
+          <div class="glass-morphism rounded-2xl p-8 text-center hover-lift scroll-reveal-right">
             <div class="text-4xl mb-4">👑</div>
             <h3 class="font-display text-xl font-bold mb-4">Excellence</h3>
             <p class="dark:text-gray-400 text-gray-600">We provide white-glove service and exclusive access to limited edition and special variants.</p>
@@ -432,7 +564,7 @@
         </div>
         
         <!-- Privacy & Terms Links -->
-        <div class="mt-12 text-center space-x-6">
+        <div class="mt-12 text-center space-x-6 scroll-reveal">
           <button onclick="openPolicy('privacy')" class="text-sm dark:text-gold-400 text-gold-600 hover:underline">Privacy Policy</button>
           <button onclick="openPolicy('terms')" class="text-sm dark:text-gold-400 text-gold-600 hover:underline">Terms & Conditions</button>
         </div>
@@ -442,8 +574,8 @@
     <!-- Contact Section -->
     <section id="contact" class="py-20">
       <div class="max-w-4xl mx-auto px-4">
-        <h2 class="font-display text-4xl font-bold text-center mb-12 gold-text">Contact Us</h2>
-        <div class="glass-morphism rounded-3xl p-8 md:p-12">
+        <h2 class="font-display text-4xl font-bold text-center mb-12 gold-text scroll-reveal">Contact Us</h2>
+        <div class="glass-morphism rounded-3xl p-8 md:p-12 scroll-scale">
           <form id="contactForm" class="space-y-6">
             <div class="grid md:grid-cols-2 gap-6">
               <div>
@@ -473,7 +605,7 @@
     </section>
 
     <!-- Footer -->
-    <footer class="dark:bg-dark-900 bg-gray-100 border-t dark:border-gold-500/20 border-gray-300 py-8">
+    <footer class="dark:bg-dark-900 bg-gray-100 border-t dark:border-gold-500/20 border-gray-300 py-8 scroll-reveal">
       <div class="max-w-7xl mx-auto px-4 text-center">
         <p class="font-display gold-text text-lg font-bold mb-2">DARXZIN MOTORS</p>
         <p class="text-sm dark:text-gray-400 text-gray-600">© 2025 DARXZIN MOTORS. All rights reserved.</p>
@@ -513,7 +645,39 @@
         </button>
       </form>
       <p class="text-center mt-4 text-sm dark:text-gray-400 text-gray-600">
-        Don't have an account? <button class="text-gold-500 hover:underline">Register</button>
+        Don't have an account? <button id="registerBtn" class="text-gold-500 hover:underline font-semibold">Register Now</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div id="registerModal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 modal-overlay">
+    <div class="glass-morphism rounded-3xl w-full max-w-md p-8 relative">
+      <button id="closeRegister" class="absolute top-5 right-5 text-2xl hover:text-gold-500 transition-colors">&times;</button>
+      <h2 class="font-display text-3xl font-bold text-center mb-8 gold-text">Create Account</h2>
+      <form id="registerForm" class="space-y-6">
+        <div>
+          <label class="block text-sm font-medium mb-2">Full Name</label>
+          <input type="text" required class="w-full dark:bg-dark-800 bg-white border dark:border-gold-500/30 border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-gold-500">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-2">Email</label>
+          <input type="email" required class="w-full dark:bg-dark-800 bg-white border dark:border-gold-500/30 border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-gold-500">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-2">Password</label>
+          <input type="password" required class="w-full dark:bg-dark-800 bg-white border dark:border-gold-500/30 border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-gold-500">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-2">Confirm Password</label>
+          <input type="password" required class="w-full dark:bg-dark-800 bg-white border dark:border-gold-500/30 border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-gold-500">
+        </div>
+        <button type="submit" class="advanced-btn gold-gradient text-black px-8 py-4 rounded-full font-bold w-full hover:scale-105 transition-transform">
+          Create Account
+        </button>
+      </form>
+      <p class="text-center mt-4 text-sm dark:text-gray-400 text-gray-600">
+        Already have an account? <button id="switchToLogin" class="text-gold-500 hover:underline font-semibold">Sign In</button>
       </p>
     </div>
   </div>
@@ -526,7 +690,20 @@
     </div>
   </div>
 
+  <!-- AOS Library -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js">
+  </script>
+
   <script>
+    // Initialize AOS
+    AOS.init({
+      duration: 1000,
+      easing: 'ease-in-out',
+      once: false,
+      mirror: true,
+      offset: 100
+    });
+
     // Vehicle Database
     const vehicles = [
       // BMW Collection
@@ -598,6 +775,7 @@
     const carModal = document.getElementById('carModal');
     const modalContent = document.getElementById('modalContent');
     const loginModal = document.getElementById('loginModal');
+    const registerModal = document.getElementById('registerModal');
     const policyModal = document.getElementById('policyModal');
     const policyContent = document.getElementById('policyContent');
     const toastContainer = document.getElementById('toastContainer');
@@ -631,8 +809,63 @@
       setTimeout(() => {
         welcomePage.classList.add('hidden');
         mainContent.classList.remove('hidden');
+        // Initialize scroll animations after main content is visible
+        initScrollAnimations();
       }, 1000);
     }, 2500);
+
+    // Futuristic Scroll Animation System
+    function initScrollAnimations() {
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            // Add stagger effect for grid items
+            if (entry.target.classList.contains('car-card')) {
+              const index = Array.from(entry.target.parentNode.children).indexOf(entry.target);
+              entry.target.style.transitionDelay = `${index * 0.1}s`;
+            }
+          } else {
+            // Remove active class to re-animate when scrolling back
+            entry.target.classList.remove('active');
+          }
+        });
+      }, observerOptions);
+
+      // Observe all scroll-reveal elements
+      document.querySelectorAll('.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-scale, .scroll-rotate').forEach(el => {
+        observer.observe(el);
+      });
+
+      // Observe car cards after they're rendered
+      setTimeout(() => {
+        document.querySelectorAll('.car-card').forEach(card => {
+          card.classList.add('scroll-reveal');
+          observer.observe(card);
+        });
+      }, 100);
+    }
+
+    // Particle System for Hero
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      if (!particlesContainer) return;
+      
+      for (let i = 0; i < 50; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 3 + 's';
+        particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        particlesContainer.appendChild(particle);
+      }
+    }
 
     // Theme Toggle
     const themeToggle = document.getElementById('themeToggle');
@@ -690,20 +923,22 @@
       return result;
     }
 
-    // Render Vehicles
+    // Render Vehicles with animation classes
     function renderVehicles() {
       const filtered = getFilteredVehicles();
       
       if (filtered.length === 0) {
         vehicleGrid.innerHTML = `
-          <div class="col-span-full text-center py-20">
+          <div class="col-span-full text-center py-20 scroll-reveal">
             <p class="text-2xl dark:text-gray-400 text-gray-600">No vehicles match your criteria</p>
           </div>`;
         return;
       }
       
-      vehicleGrid.innerHTML = filtered.map(car => `
-        <div class="car-card glass-morphism rounded-2xl overflow-hidden cursor-pointer group" onclick="openCarModal(${car.id})">
+      vehicleGrid.innerHTML = filtered.map((car, index) => `
+        <div class="car-card glass-morphism rounded-2xl overflow-hidden cursor-pointer group scroll-reveal" 
+             style="transition-delay: ${index * 0.1}s" 
+             onclick="openCarModal(${car.id})">
           <div class="h-56 overflow-hidden relative">
             <img src="${car.image}" alt="${car.model}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
             <div class="absolute top-4 left-4">
@@ -727,6 +962,11 @@
           </div>
         </div>
       `).join('');
+      
+      // Re-initialize scroll animations for new cards
+      setTimeout(() => {
+        initScrollAnimations();
+      }, 100);
     }
 
     // Car Detail Modal with Working Inquire Button
@@ -812,6 +1052,11 @@
       loginModal.classList.remove('flex');
     });
 
+    document.getElementById('closeRegister').addEventListener('click', () => {
+      registerModal.classList.add('hidden');
+      registerModal.classList.remove('flex');
+    });
+
     document.getElementById('closePolicy').addEventListener('click', () => {
       policyModal.classList.add('hidden');
       policyModal.classList.remove('flex');
@@ -823,13 +1068,40 @@
       loginModal.classList.add('flex');
     });
 
-    // Login Form Submission with Custom Message
+    // Register Button in Login Modal
+    document.getElementById('registerBtn').addEventListener('click', () => {
+      loginModal.classList.add('hidden');
+      loginModal.classList.remove('flex');
+      registerModal.classList.remove('hidden');
+      registerModal.classList.add('flex');
+    });
+
+    // Switch to Login from Register
+    document.getElementById('switchToLogin').addEventListener('click', () => {
+      registerModal.classList.add('hidden');
+      registerModal.classList.remove('flex');
+      loginModal.classList.remove('hidden');
+      loginModal.classList.add('flex');
+    });
+
+    // Login Form Submission
     document.getElementById('loginForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const email = e.target.querySelector('input[type="email"]').value;
-      showToast(`Congratulations ${email}! Now you're a part of DARXZIN MOTORS family. Welcome to the world of luxury performance!`, 'success');
+      showToast(`Welcome back! Now you're a part of DARXZIN MOTORS family. Enjoy the world of luxury performance!`, 'success');
       loginModal.classList.add('hidden');
       loginModal.classList.remove('flex');
+      e.target.reset();
+    });
+
+    // Register Form Submission
+    document.getElementById('registerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = e.target.querySelector('input[type="text"]').value;
+      const email = e.target.querySelector('input[type="email"]').value;
+      showToast(`Congratulations ${name}! Your account has been created. Welcome to DARXZIN MOTORS! 🎉`, 'success');
+      registerModal.classList.add('hidden');
+      registerModal.classList.remove('flex');
       e.target.reset();
     });
 
@@ -865,7 +1137,7 @@
       policyModal.classList.add('flex');
     };
 
-    // Advanced Dropdown Handlers with Fixed Z-Index
+    // Advanced Dropdown Handlers
     const brandDropdown = document.getElementById('brandDropdown');
     const powertrainDropdown = document.getElementById('powertrainDropdown');
     
@@ -948,7 +1220,7 @@
     });
 
     // Modal backdrop clicks
-    [carModal, loginModal, policyModal].forEach(modal => {
+    [carModal, loginModal, registerModal, policyModal].forEach(modal => {
       modal.addEventListener('click', (e) => {
         if (e.target === modal) {
           modal.classList.add('hidden');
@@ -960,7 +1232,7 @@
     // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        [carModal, loginModal, policyModal].forEach(modal => {
+        [carModal, loginModal, registerModal, policyModal].forEach(modal => {
           modal.classList.add('hidden');
           modal.classList.remove('flex');
         });
@@ -968,6 +1240,9 @@
         powertrainDropdown.classList.add('hidden');
       }
     });
+
+    // Initialize particles
+    createParticles();
 
     // Initial Render
     renderVehicles();
