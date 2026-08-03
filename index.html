@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>DARXZIN MOTORS | Luxury Performance Automotive</title>
   
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Orbitron:wght@400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
+  <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com">
   </script>
   
@@ -24,14 +26,48 @@
           },
           colors: {
             gold: {
-              50: '#fdf8e8', 100: '#f9edc5', 200: '#f3dd9e', 300: '#ecc96d',
-              400: '#e4b548', 500: '#d4af37', 600: '#b8962a', 700: '#8f7421',
-              800: '#6b5719', 900: '#4a3c11',
+              50: '#fdf8e8',
+              100: '#f9edc5',
+              200: '#f3dd9e',
+              300: '#ecc96d',
+              400: '#e4b548',
+              500: '#d4af37',
+              600: '#b8962a',
+              700: '#8f7421',
+              800: '#6b5719',
+              900: '#4a3c11',
             },
             dark: {
-              50: '#f5f5f6', 100: '#e6e6e7', 200: '#cfcfd2', 300: '#adaeb3',
-              400: '#84858c', 500: '#696a71', 600: '#5a5b61', 700: '#4c4d52',
-              800: '#434347', 900: '#1a1b1e', 950: '#0a0b0d',
+              50: '#f5f5f6',
+              100: '#e6e6e7',
+              200: '#cfcfd2',
+              300: '#adaeb3',
+              400: '#84858c',
+              500: '#696a71',
+              600: '#5a5b61',
+              700: '#4c4d52',
+              800: '#434347',
+              900: '#1a1b1e',
+              950: '#0a0b0d',
+            }
+          },
+          animation: {
+            'glow': 'glow 2s ease-in-out infinite alternate',
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-gold': 'pulseGold 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            glow: {
+              '0%': { boxShadow: '0 0 5px rgba(212, 175, 55, 0.2)' },
+              '100%': { boxShadow: '0 0 20px rgba(212, 175, 55, 0.6)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-20px)' },
+            },
+            pulseGold: {
+              '0%, 100%': { opacity: '1' },
+              '50%': { opacity: '0.5' },
             }
           }
         }
@@ -40,31 +76,13 @@
   </script>
   
   <style>
-    * { scroll-behavior: smooth; }
+    /* Custom Styles */
+    * {
+      scroll-behavior: smooth;
+    }
     
     body {
       transition: background-color 0.3s ease, color 0.3s ease;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-    
-    /* GPU Accelerated animations */
-    .floating-text {
-      animation: floatText 3s ease-in-out infinite;
-      display: inline-block;
-      will-change: transform;
-    }
-    
-    .floating-text-delayed {
-      animation: floatText 3s ease-in-out 0.5s infinite;
-      display: inline-block;
-      will-change: transform;
-    }
-    
-    @keyframes floatText {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-15px); }
     }
     
     .glass-morphism {
@@ -99,23 +117,46 @@
       background-clip: text;
     }
     
-    .car-card {
+    .hover-lift {
       transition: transform 0.3s ease, box-shadow 0.3s ease;
-      cursor: pointer;
-      will-change: transform;
-      transform: translateZ(0);
-      backface-visibility: hidden;
+    }
+    
+    .hover-lift:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px -12px rgba(212, 175, 55, 0.25);
+    }
+    
+    .car-card {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
     
     .car-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 20px 40px -12px rgba(212, 175, 55, 0.3);
+      transform: translateY(-10px);
+      box-shadow: 0 30px 60px -15px rgba(212, 175, 55, 0.3);
     }
     
     .advanced-btn {
       position: relative;
       overflow: hidden;
       transition: all 0.3s ease;
+    }
+    
+    .advanced-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    
+    .advanced-btn:hover::before {
+      width: 300px;
+      height: 300px;
     }
     
     .modal-overlay {
@@ -127,27 +168,68 @@
       transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     }
     
-    .theme-toggle:hover { transform: rotate(180deg); }
+    .theme-toggle:hover {
+      transform: rotate(180deg);
+    }
     
-    .dropdown-container { position: relative; z-index: 50; }
-    .dropdown-menu { z-index: 100 !important; position: absolute; }
+    /* Dropdown z-index fix */
+    .dropdown-container {
+      position: relative;
+      z-index: 50;
+    }
     
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #1a1b1e; }
-    .light ::-webkit-scrollbar-track { background: #f5f5f5; }
-    ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
+    .dropdown-menu {
+      z-index: 100 !important;
+      position: absolute;
+    }
     
-    .welcome-overlay { animation: fadeIn 1.5s ease; }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
     
-    .loading-bar { animation: loading 2s ease-in-out; }
-    @keyframes loading { 0% { width: 0%; } 100% { width: 100%; } }
+    ::-webkit-scrollbar-track {
+      background: #1a1b1e;
+    }
+    
+    .light ::-webkit-scrollbar-track {
+      background: #f5f5f5;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: #d4af37;
+      border-radius: 10px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: #b8962a;
+    }
+    
+    /* Welcome page animations */
+    .welcome-overlay {
+      animation: fadeIn 1.5s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    .loading-bar {
+      animation: loading 2s ease-in-out;
+    }
+    
+    @keyframes loading {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
 
+    /* Hero background */
     .hero-section {
       background-image: url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1920&q=80');
       background-size: cover;
       background-position: center;
-      background-attachment: scroll;
+      background-attachment: fixed;
       position: relative;
     }
     
@@ -157,9 +239,15 @@
       inset: 0;
     }
     
-    .dark .hero-overlay { background: rgba(10, 11, 13, 0.85); }
-    .light .hero-overlay { background: rgba(255, 255, 255, 0.7); }
+    .dark .hero-overlay {
+      background: rgba(10, 11, 13, 0.85);
+    }
+    
+    .light .hero-overlay {
+      background: rgba(255, 255, 255, 0.7);
+    }
 
+    /* Notification Toast */
     .toast-notification {
       position: fixed;
       top: 20px;
@@ -169,63 +257,28 @@
     }
     
     @keyframes slideInRight {
-      from { transform: translateX(100%); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
-    }
-
-    .particle {
-      position: absolute;
-      width: 2px;
-      height: 2px;
-      background: #d4af37;
-      border-radius: 50%;
-      animation: particleFloat 3s ease-in-out infinite;
-    }
-    
-    @keyframes particleFloat {
-      0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
-      50% { opacity: 1; }
-    }
-
-    .scroll-indicator {
-      animation: scrollIndicator 2s ease-in-out infinite;
-    }
-    
-    @keyframes scrollIndicator {
-      0%, 100% { transform: translateY(0); opacity: 1; }
-      50% { transform: translateY(10px); opacity: 0.5; }
-    }
-
-    /* Fix for smooth scrolling */
-    #vehicleGrid {
-      contain: layout style;
-    }
-    
-    .car-card img {
-      transform: translateZ(0);
-    }
-
-    /* Profile dropdown */
-    .profile-dropdown {
-      animation: fadeInDown 0.3s ease;
-    }
-    
-    @keyframes fadeInDown {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
     }
   </style>
 </head>
 <body class="font-body transition-colors duration-300 dark:bg-dark-950 dark:text-white bg-gray-50 text-gray-900">
   
+  <!-- Toast Notification Container -->
   <div id="toastContainer"></div>
 
   <!-- Welcome Page -->
   <div id="welcomePage" class="fixed inset-0 z-[100] flex items-center justify-center welcome-overlay dark:bg-dark-950 bg-white">
     <div class="text-center space-y-8">
-      <div>
-        <h1 class="font-display text-6xl md:text-8xl font-black gold-text mb-4 floating-text">DARXZIN</h1>
-        <p class="font-elegant text-2xl md:text-3xl dark:text-gold-400 text-gold-600 floating-text-delayed">MOTORS</p>
+      <div class="animate-float">
+        <h1 class="font-display text-6xl md:text-8xl font-black gold-text mb-4">DARXZIN</h1>
+        <p class="font-elegant text-2xl md:text-3xl dark:text-gold-400 text-gold-600">MOTORS</p>
       </div>
       <div class="w-64 h-1 dark:bg-dark-800 bg-gray-200 rounded-full overflow-hidden mx-auto">
         <div class="loading-bar h-full gold-gradient rounded-full"></div>
@@ -241,10 +294,7 @@
     <nav class="glass-morphism sticky top-0 z-[60] px-6 py-4">
       <div class="max-w-7xl mx-auto flex items-center justify-between">
         <div class="flex items-center space-x-8">
-          <div>
-            <h1 class="font-display text-2xl font-bold gold-text floating-text">DARXZIN</h1>
-            <p class="text-xs gold-text floating-text-delayed" style="font-size: 0.65rem;">MOTORS</p>
-          </div>
+          <h1 class="font-display text-2xl font-bold gold-text">DARXZIN</h1>
           <div class="hidden md:flex space-x-6">
             <a href="#home" class="text-sm hover:text-gold-500 transition-colors">Home</a>
             <a href="#inventory" class="text-sm hover:text-gold-500 transition-colors">Inventory</a>
@@ -254,6 +304,7 @@
         </div>
         
         <div class="flex items-center space-x-4">
+          <!-- Theme Toggle -->
           <button id="themeToggle" class="theme-toggle p-2 rounded-full hover:bg-gold-500/20 transition-colors" title="Toggle theme">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" id="moonIcon"/>
@@ -261,27 +312,21 @@
             </svg>
           </button>
           
-          <!-- Auth Button Area -->
-          <div id="authButtonArea">
-            <button id="loginBtn" class="advanced-btn bg-gold-500 text-black px-6 py-2 rounded-full font-semibold text-sm hover:bg-gold-400 transition-colors">
-              Sign In
-            </button>
-          </div>
+          <!-- Login Button -->
+          <button id="loginBtn" class="advanced-btn bg-gold-500 text-black px-6 py-2 rounded-full font-semibold text-sm hover:bg-gold-400 transition-colors">
+            Sign In
+          </button>
         </div>
       </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero Section with Background Image -->
     <section id="home" class="hero-section relative min-h-screen flex items-center justify-center overflow-hidden">
       <div class="hero-overlay"></div>
-      <div id="particles" class="absolute inset-0 z-10"></div>
-      <div class="relative z-20 text-center px-4">
-        <h1 class="font-display text-6xl md:text-8xl font-black mb-4 gold-text drop-shadow-2xl floating-text">
-          DARXZIN
+      <div class="relative z-10 text-center px-4">
+        <h1 class="font-display text-6xl md:text-8xl font-black mb-6 gold-text animate-float drop-shadow-2xl">
+          DARXZIN MOTORS
         </h1>
-        <p class="font-elegant text-2xl md:text-3xl dark:text-gold-400 text-gold-600 mb-2 floating-text-delayed">
-          MOTORS
-        </p>
         <p class="text-xl md:text-2xl dark:text-gray-200 text-gray-800 mb-8 font-elegant drop-shadow-lg">
           Where Performance Meets Luxury
         </p>
@@ -289,11 +334,6 @@
                 class="advanced-btn gold-gradient text-black px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform shadow-2xl">
           Explore Collection
         </button>
-        <div class="mt-8 scroll-indicator">
-          <svg class="w-8 h-8 mx-auto text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-          </svg>
-        </div>
       </div>
     </section>
 
@@ -301,7 +341,9 @@
     <section id="inventory" class="max-w-7xl mx-auto px-4 py-20">
       <h2 class="font-display text-4xl font-bold text-center mb-12 gold-text">Performance Collection</h2>
       
+      <!-- Advanced Search & Filters -->
       <div class="glass-morphism rounded-3xl p-6 md:p-8 mb-12 space-y-6 relative z-40">
+        <!-- Search Bar -->
         <div class="relative">
           <input type="text" id="searchInput" 
                  placeholder="Search by model, brand, or specification..."
@@ -311,7 +353,9 @@
           </svg>
         </div>
         
+        <!-- Advanced Filter Buttons with Fixed Z-Index -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Brand Filter -->
           <div class="dropdown-container">
             <button id="brandFilterBtn" class="advanced-btn w-full dark:bg-dark-800 bg-white border dark:border-gold-500/30 border-gray-300 rounded-xl px-4 py-3 text-left flex justify-between items-center hover:border-gold-500 transition-all relative z-50">
               <span>Select Brand</span>
@@ -331,6 +375,7 @@
             </div>
           </div>
           
+          <!-- Powertrain Filter -->
           <div class="dropdown-container">
             <button id="powertrainFilterBtn" class="advanced-btn w-full dark:bg-dark-800 bg-white border dark:border-gold-500/30 border-gray-300 rounded-xl px-4 py-3 text-left flex justify-between items-center hover:border-gold-500 transition-all relative z-50">
               <span>Powertrain Type</span>
@@ -348,6 +393,7 @@
             </div>
           </div>
           
+          <!-- Sort Options -->
           <div class="flex space-x-2 relative z-30">
             <button id="sortByPrice" class="advanced-btn flex-1 dark:bg-dark-800 bg-white border dark:border-gold-500/30 border-gray-300 rounded-xl px-4 py-3 hover:border-gold-500 transition-all text-sm">
               Price ↑↓
@@ -359,9 +405,8 @@
         </div>
       </div>
       
-      <!-- Vehicle Grid - No animations, instant render -->
-      <div id="vehicleGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 relative z-10">
-      </div>
+      <!-- Vehicle Grid -->
+      <div id="vehicleGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 relative z-10"></div>
     </section>
 
     <!-- About Section -->
@@ -369,23 +414,24 @@
       <div class="max-w-7xl mx-auto px-4">
         <h2 class="font-display text-4xl font-bold text-center mb-12 gold-text">About DARXZIN MOTORS</h2>
         <div class="grid md:grid-cols-3 gap-8">
-          <div class="glass-morphism rounded-2xl p-8 text-center">
+          <div class="glass-morphism rounded-2xl p-8 text-center hover-lift">
             <div class="text-4xl mb-4">🏎️</div>
             <h3 class="font-display text-xl font-bold mb-4">Heritage</h3>
             <p class="dark:text-gray-400 text-gray-600">Founded in 2025, we curate the finest performance vehicles from legendary manufacturers worldwide.</p>
           </div>
-          <div class="glass-morphism rounded-2xl p-8 text-center">
+          <div class="glass-morphism rounded-2xl p-8 text-center hover-lift">
             <div class="text-4xl mb-4">⚡</div>
             <h3 class="font-display text-xl font-bold mb-4">Performance</h3>
             <p class="dark:text-gray-400 text-gray-600">Every vehicle in our collection is tested and verified for peak performance and driving excellence.</p>
           </div>
-          <div class="glass-morphism rounded-2xl p-8 text-center">
+          <div class="glass-morphism rounded-2xl p-8 text-center hover-lift">
             <div class="text-4xl mb-4">👑</div>
             <h3 class="font-display text-xl font-bold mb-4">Excellence</h3>
             <p class="dark:text-gray-400 text-gray-600">We provide white-glove service and exclusive access to limited edition and special variants.</p>
           </div>
         </div>
         
+        <!-- Privacy & Terms Links -->
         <div class="mt-12 text-center space-x-6">
           <button onclick="openPolicy('privacy')" class="text-sm dark:text-gold-400 text-gold-600 hover:underline">Privacy Policy</button>
           <button onclick="openPolicy('terms')" class="text-sm dark:text-gold-400 text-gold-600 hover:underline">Terms & Conditions</button>
@@ -429,8 +475,7 @@
     <!-- Footer -->
     <footer class="dark:bg-dark-900 bg-gray-100 border-t dark:border-gold-500/20 border-gray-300 py-8">
       <div class="max-w-7xl mx-auto px-4 text-center">
-        <p class="font-display gold-text text-lg font-bold mb-2 floating-text">DARXZIN</p>
-        <p class="text-xs gold-text mb-2 floating-text-delayed">MOTORS</p>
+        <p class="font-display gold-text text-lg font-bold mb-2">DARXZIN MOTORS</p>
         <p class="text-sm dark:text-gray-400 text-gray-600">© 2025 DARXZIN MOTORS. All rights reserved.</p>
         <div class="mt-4 space-x-4">
           <a href="#" class="text-sm dark:text-gray-400 text-gray-600 hover:text-gold-500 transition-colors">Privacy Policy</a>
@@ -468,39 +513,7 @@
         </button>
       </form>
       <p class="text-center mt-4 text-sm dark:text-gray-400 text-gray-600">
-        Don't have an account? <button id="registerBtn" class="text-gold-500 hover:underline font-semibold">Register Now</button>
-      </p>
-    </div>
-  </div>
-
-  <!-- Register Modal -->
-  <div id="registerModal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 modal-overlay">
-    <div class="glass-morphism rounded-3xl w-full max-w-md p-8 relative">
-      <button id="closeRegister" class="absolute top-5 right-5 text-2xl hover:text-gold-500 transition-colors">&times;</button>
-      <h2 class="font-display text-3xl font-bold text-center mb-8 gold-text">Create Account</h2>
-      <form id="registerForm" class="space-y-6">
-        <div>
-          <label class="block text-sm font-medium mb-2">Full Name</label>
-          <input type="text" required class="w-full dark:bg-dark-800 bg-white border dark:border-gold-500/30 border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-gold-500">
-        </div>
-        <div>
-          <label class="block text-sm font-medium mb-2">Email</label>
-          <input type="email" required class="w-full dark:bg-dark-800 bg-white border dark:border-gold-500/30 border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-gold-500">
-        </div>
-        <div>
-          <label class="block text-sm font-medium mb-2">Password</label>
-          <input type="password" required class="w-full dark:bg-dark-800 bg-white border dark:border-gold-500/30 border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-gold-500">
-        </div>
-        <div>
-          <label class="block text-sm font-medium mb-2">Confirm Password</label>
-          <input type="password" required class="w-full dark:bg-dark-800 bg-white border dark:border-gold-500/30 border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-gold-500">
-        </div>
-        <button type="submit" class="advanced-btn gold-gradient text-black px-8 py-4 rounded-full font-bold w-full hover:scale-105 transition-transform">
-          Create Account
-        </button>
-      </form>
-      <p class="text-center mt-4 text-sm dark:text-gray-400 text-gray-600">
-        Already have an account? <button id="switchToLogin" class="text-gold-500 hover:underline font-semibold">Sign In</button>
+        Don't have an account? <button class="text-gold-500 hover:underline">Register</button>
       </p>
     </div>
   </div>
@@ -514,37 +527,61 @@
   </div>
 
   <script>
-    // Vehicle Database (abbreviated for performance)
+    // Vehicle Database
     const vehicles = [
-      { id:1, brand:"BMW", model:"M2", trim:"Coupe", powertrain:"ICE", hp:453, torque:406, zeroTo60:3.9, topSpeed:155, engine:"3.0L Twin-Turbo I6", transmission:"8-speed automatic", drivetrain:"RWD", price:64200, image:"https://images.unsplash.com/photo-1603584173870-7f23fdae1b7c?w=400&q=75" },
-      { id:2, brand:"BMW", model:"M3 Sedan", trim:"Competition", powertrain:"ICE", hp:503, torque:479, zeroTo60:3.8, topSpeed:180, engine:"3.0L Twin-Turbo I6", transmission:"8-speed M Steptronic", drivetrain:"RWD", price:76000, image:"https://images.unsplash.com/photo-1617531653332-bb5f42e5e5b7?w=400&q=75" },
-      { id:3, brand:"BMW", model:"M3 Touring", trim:"Competition", powertrain:"ICE", hp:503, torque:479, zeroTo60:3.6, topSpeed:174, engine:"3.0L Twin-Turbo I6", transmission:"8-speed M Steptronic", drivetrain:"AWD", price:78500, image:"https://images.unsplash.com/photo-1682687220742-aba13b6e50ba?w=400&q=75" },
-      { id:4, brand:"BMW", model:"M4 Coupe", trim:"Competition", powertrain:"ICE", hp:503, torque:479, zeroTo60:3.4, topSpeed:180, engine:"3.0L Twin-Turbo I6", transmission:"8-speed automatic", drivetrain:"RWD", price:79200, image:"https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=400&q=75" },
-      { id:5, brand:"BMW", model:"M5 Sedan", trim:"Base", powertrain:"Hybrid", hp:717, torque:738, zeroTo60:3.4, topSpeed:190, engine:"4.4L Twin-Turbo V8 PHEV", transmission:"8-speed M Steptronic", drivetrain:"AWD", price:119500, image:"https://images.unsplash.com/photo-1682695796954-bad5f6c59c0c?w=400&q=75" },
-      { id:6, brand:"BMW", model:"M8 Coupe", trim:"Competition", powertrain:"ICE", hp:617, torque:553, zeroTo60:3.0, topSpeed:190, engine:"4.4L Twin-Turbo V8", transmission:"8-speed M Steptronic", drivetrain:"AWD", price:138800, image:"https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b2?w=400&q=75" },
-      { id:7, brand:"BMW", model:"XM", trim:"Label Red", powertrain:"Hybrid", hp:738, torque:738, zeroTo60:3.7, topSpeed:175, engine:"4.4L V8 PHEV", transmission:"8-speed", drivetrain:"AWD", price:185000, image:"https://images.unsplash.com/photo-1682686581550-3a5f5e4b0e5e?w=400&q=75" },
-      { id:8, brand:"Mercedes‑AMG", model:"AMG GT", trim:"63 Coupe", powertrain:"ICE", hp:577, torque:590, zeroTo60:3.1, topSpeed:196, engine:"4.0L V8 Biturbo", transmission:"9-speed MCT", drivetrain:"AWD", price:142000, image:"https://images.unsplash.com/photo-1618843479313-40f8c7b4b7d6?w=400&q=75" },
-      { id:9, brand:"Mercedes‑AMG", model:"AMG GT", trim:"63 S E Performance", powertrain:"Hybrid", hp:831, torque:1084, zeroTo60:2.8, topSpeed:199, engine:"4.0L V8 PHEV", transmission:"9-speed", drivetrain:"AWD", price:195000, image:"https://images.unsplash.com/photo-1631295875496-7e5f4c20a5e4?w=400&q=75" },
-      { id:10, brand:"Mercedes‑AMG", model:"C63 S E", trim:"Performance", powertrain:"Hybrid", hp:671, torque:752, zeroTo60:3.3, topSpeed:174, engine:"2.0L Turbo PHEV", transmission:"9-speed MCT", drivetrain:"AWD", price:84800, image:"https://images.unsplash.com/photo-1682695797221-8e3f3c7b3b3e?w=400&q=75" },
-      { id:11, brand:"Mercedes‑AMG", model:"G63", trim:"SUV", powertrain:"ICE", hp:577, torque:627, zeroTo60:4.5, topSpeed:137, engine:"4.0L V8 Biturbo", transmission:"9-speed", drivetrain:"AWD", price:183000, image:"https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=400&q=75" },
-      { id:12, brand:"Mercedes‑AMG", model:"EQE 53", trim:"SUV", powertrain:"Electric", hp:677, torque:738, zeroTo60:3.4, topSpeed:149, engine:"Dual Motor EV", transmission:"1-speed", drivetrain:"AWD", price:110000, image:"https://images.unsplash.com/photo-1669023624248-8b6b8b0b6b5c?w=400&q=75" },
-      { id:13, brand:"Porsche", model:"911 Carrera", trim:"Base", powertrain:"ICE", hp:388, torque:331, zeroTo60:3.9, topSpeed:182, engine:"3.0L Twin-Turbo Flat-6", transmission:"8-speed PDK", drivetrain:"RWD", price:116400, image:"https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=400&q=75" },
-      { id:14, brand:"Porsche", model:"911 Turbo S", trim:"Coupe", powertrain:"ICE", hp:640, torque:590, zeroTo60:2.6, topSpeed:205, engine:"3.8L Twin-Turbo", transmission:"8-speed PDK", drivetrain:"AWD", price:231400, image:"https://images.unsplash.com/photo-1619405399517-d7fce0f0f0f0?w=400&q=75" },
-      { id:15, brand:"Porsche", model:"911 GT3 RS", trim:"Weissach", powertrain:"ICE", hp:518, torque:343, zeroTo60:3.0, topSpeed:184, engine:"4.0L Flat-6", transmission:"7-speed PDK", drivetrain:"RWD", price:242100, image:"https://images.unsplash.com/photo-1626668893632-8f8b8b8b8b8b?w=400&q=75" },
-      { id:16, brand:"Porsche", model:"Taycan Turbo S", trim:"Cross Turismo", powertrain:"Electric", hp:750, torque:774, zeroTo60:2.6, topSpeed:162, engine:"Dual Motor EV", transmission:"2-speed", drivetrain:"AWD", price:198950, image:"https://images.unsplash.com/photo-1611859266238-8e8b8b8b8b8b?w=400&q=75" },
-      { id:17, brand:"Toyota", model:"GR Supra 2.0", trim:"Base", powertrain:"ICE", hp:255, torque:295, zeroTo60:5.0, topSpeed:155, engine:"2.0L Turbo I4", transmission:"8-speed automatic", drivetrain:"RWD", price:46500, image:"https://images.unsplash.com/photo-1625048144445-8b8b8b8b8b8b?w=400&q=75" },
-      { id:18, brand:"Toyota", model:"GR Supra 3.0", trim:"Premium", powertrain:"ICE", hp:382, torque:368, zeroTo60:3.9, topSpeed:155, engine:"3.0L Turbo I6", transmission:"8-speed automatic", drivetrain:"RWD", price:55650, image:"https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=400&q=75" },
-      { id:19, brand:"Toyota", model:"GR Supra", trim:"45th Anniversary", powertrain:"ICE", hp:382, torque:368, zeroTo60:3.9, topSpeed:155, engine:"3.0L Turbo I6", transmission:"6-speed manual", drivetrain:"RWD", price:59800, image:"https://images.unsplash.com/photo-1606664515524-ed2f786a0a3c?w=400&q=75" },
-      { id:20, brand:"Dodge", model:"Challenger SRT Hellcat", trim:"Jailbreak", powertrain:"ICE", hp:807, torque:707, zeroTo60:3.4, topSpeed:203, engine:"6.2L Supercharged V8", transmission:"8-speed automatic", drivetrain:"RWD", price:82600, image:"https://images.unsplash.com/photo-1584345604476-8ec5f5c1a3b2?w=400&q=75" },
-      { id:21, brand:"Dodge", model:"Charger SRT Hellcat", trim:"Redeye Widebody", powertrain:"ICE", hp:797, torque:707, zeroTo60:3.5, topSpeed:203, engine:"6.2L Supercharged V8", transmission:"8-speed", drivetrain:"RWD", price:87300, image:"https://images.unsplash.com/photo-1612544409025-8b8b8b8b8b8b?w=400&q=75" },
-      { id:22, brand:"Dodge", model:"Challenger Scat Pack", trim:"Widebody", powertrain:"ICE", hp:485, torque:475, zeroTo60:4.2, topSpeed:175, engine:"6.4L HEMI V8", transmission:"6-speed manual", drivetrain:"RWD", price:56640, image:"https://images.unsplash.com/photo-1603584173870-7f23fdae1b7c?w=400&q=75" },
-      { id:23, brand:"Dodge", model:"Durango SRT Hellcat", trim:"Premium", powertrain:"ICE", hp:710, torque:645, zeroTo60:3.5, topSpeed:180, engine:"6.2L Supercharged V8", transmission:"8-speed", drivetrain:"AWD", price:98400, image:"https://images.unsplash.com/photo-1682695797221-8e3f3c7b3b3e?w=400&q=75" },
-      { id:24, brand:"Dodge", model:"Charger Daytona SRT", trim:"Banshee", powertrain:"Electric", hp:670, torque:627, zeroTo60:3.3, topSpeed:165, engine:"Dual Motor EV", transmission:"1-speed", drivetrain:"AWD", price:79995, image:"https://images.unsplash.com/photo-1669023624248-8b6b8b0b6b5c?w=400&q=75" }
+      // BMW Collection
+      { id:1, brand:"BMW", model:"M2", trim:"Coupe", powertrain:"ICE", hp:453, torque:406, zeroTo60:3.9, topSpeed:155, engine:"3.0L Twin-Turbo I6", transmission:"8-speed automatic", drivetrain:"RWD", price:64200, image:"https://images.unsplash.com/photo-1603584173870-7f23fdae1b7c?w=800" },
+      { id:2, brand:"BMW", model:"M3 Sedan", trim:"Competition", powertrain:"ICE", hp:503, torque:479, zeroTo60:3.8, topSpeed:180, engine:"3.0L Twin-Turbo I6", transmission:"8-speed M Steptronic", drivetrain:"RWD", price:76000, image:"https://images.unsplash.com/photo-1617531653332-bb5f42e5e5b7?w=800" },
+      { id:3, brand:"BMW", model:"M3 Touring", trim:"Competition", powertrain:"ICE", hp:503, torque:479, zeroTo60:3.6, topSpeed:174, engine:"3.0L Twin-Turbo I6", transmission:"8-speed M Steptronic", drivetrain:"AWD", price:78500, image:"https://images.unsplash.com/photo-1682687220742-aba13b6e50ba?w=800" },
+      { id:4, brand:"BMW", model:"M4 Coupe", trim:"Competition", powertrain:"ICE", hp:503, torque:479, zeroTo60:3.4, topSpeed:180, engine:"3.0L Twin-Turbo I6", transmission:"8-speed automatic", drivetrain:"RWD", price:79200, image:"https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800" },
+      { id:5, brand:"BMW", model:"M4 Convertible", trim:"Competition", powertrain:"ICE", hp:503, torque:479, zeroTo60:3.6, topSpeed:174, engine:"3.0L Twin-Turbo I6", transmission:"8-speed", drivetrain:"AWD", price:86200, image:"https://images.unsplash.com/photo-1605515296446-7f1e5e5b5b5e?w=800" },
+      { id:6, brand:"BMW", model:"M5 Sedan", trim:"Base", powertrain:"Hybrid", hp:717, torque:738, zeroTo60:3.4, topSpeed:190, engine:"4.4L Twin-Turbo V8 PHEV", transmission:"8-speed M Steptronic", drivetrain:"AWD", price:119500, image:"https://images.unsplash.com/photo-1682695796954-bad5f6c59c0c?w=800" },
+      { id:7, brand:"BMW", model:"M5 Touring", trim:"Base", powertrain:"Hybrid", hp:717, torque:738, zeroTo60:3.5, topSpeed:190, engine:"4.4L Twin-Turbo V8 PHEV", transmission:"8-speed", drivetrain:"AWD", price:122500, image:"https://images.unsplash.com/photo-1697577418970-36b7f9e2b59f?w=800" },
+      { id:8, brand:"BMW", model:"M8 Coupe", trim:"Competition", powertrain:"ICE", hp:617, torque:553, zeroTo60:3.0, topSpeed:190, engine:"4.4L Twin-Turbo V8", transmission:"8-speed M Steptronic", drivetrain:"AWD", price:138800, image:"https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b2?w=800" },
+      { id:9, brand:"BMW", model:"XM", trim:"Label Red", powertrain:"Hybrid", hp:738, torque:738, zeroTo60:3.7, topSpeed:175, engine:"4.4L V8 PHEV", transmission:"8-speed", drivetrain:"AWD", price:185000, image:"https://images.unsplash.com/photo-1682686581550-3a5f5e4b0e5e?w=800" },
+      { id:10, brand:"BMW", model:"M240i", trim:"xDrive", powertrain:"ICE", hp:382, torque:369, zeroTo60:4.1, topSpeed:155, engine:"3.0L Turbo I6", transmission:"8-speed", drivetrain:"AWD", price:51200, image:"https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800" },
+      { id:11, brand:"BMW", model:"M340i", trim:"xDrive", powertrain:"ICE", hp:382, torque:369, zeroTo60:4.1, topSpeed:155, engine:"3.0L Turbo I6", transmission:"8-speed", drivetrain:"AWD", price:58400, image:"https://images.unsplash.com/photo-1619682817481-e0b6b9e3e2b0?w=800" },
+      { id:12, brand:"BMW", model:"M440i", trim:"Coupe", powertrain:"ICE", hp:382, torque:369, zeroTo60:4.3, topSpeed:155, engine:"3.0L Turbo I6", transmission:"8-speed", drivetrain:"AWD", price:61300, image:"https://images.unsplash.com/photo-1606664515524-ed2f786a0a3c?w=800" },
+      
+      // Mercedes-AMG
+      { id:13, brand:"Mercedes‑AMG", model:"AMG GT", trim:"63 Coupe", powertrain:"ICE", hp:577, torque:590, zeroTo60:3.1, topSpeed:196, engine:"4.0L V8 Biturbo", transmission:"9-speed MCT", drivetrain:"AWD", price:142000, image:"https://images.unsplash.com/photo-1618843479313-40f8c7b4b7d6?w=800" },
+      { id:14, brand:"Mercedes‑AMG", model:"AMG GT", trim:"63 S E Performance", powertrain:"Hybrid", hp:831, torque:1084, zeroTo60:2.8, topSpeed:199, engine:"4.0L V8 PHEV", transmission:"9-speed", drivetrain:"AWD", price:195000, image:"https://images.unsplash.com/photo-1631295875496-7e5f4c20a5e4?w=800" },
+      { id:15, brand:"Mercedes‑AMG", model:"C63 S E", trim:"Performance", powertrain:"Hybrid", hp:671, torque:752, zeroTo60:3.3, topSpeed:174, engine:"2.0L Turbo PHEV", transmission:"9-speed MCT", drivetrain:"AWD", price:84800, image:"https://images.unsplash.com/photo-1682695797221-8e3f3c7b3b3e?w=800" },
+      { id:16, brand:"Mercedes‑AMG", model:"E63 S", trim:"Final Edition", powertrain:"ICE", hp:603, torque:627, zeroTo60:3.3, topSpeed:186, engine:"4.0L V8 Biturbo", transmission:"9-speed MCT", drivetrain:"AWD", price:114500, image:"https://images.unsplash.com/photo-1599229431264-9e2f9b1b8b1c?w=800" },
+      { id:17, brand:"Mercedes‑AMG", model:"SL63", trim:"Roadster", powertrain:"ICE", hp:577, torque:590, zeroTo60:3.5, topSpeed:196, engine:"4.0L V8", transmission:"9-speed", drivetrain:"AWD", price:178000, image:"https://images.unsplash.com/photo-1603584173870-7f23fdae1b7c?w=800" },
+      { id:18, brand:"Mercedes‑AMG", model:"G63", trim:"SUV", powertrain:"ICE", hp:577, torque:627, zeroTo60:4.5, topSpeed:137, engine:"4.0L V8 Biturbo", transmission:"9-speed", drivetrain:"AWD", price:183000, image:"https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800" },
+      { id:19, brand:"Mercedes‑AMG", model:"G550", trim:"SUV", powertrain:"ICE", hp:416, torque:450, zeroTo60:5.6, topSpeed:130, engine:"4.0L V8", transmission:"9-speed", drivetrain:"AWD", price:143000, image:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800" },
+      { id:20, brand:"Mercedes‑AMG", model:"S63 E", trim:"Performance", powertrain:"Hybrid", hp:791, torque:1055, zeroTo60:3.2, topSpeed:186, engine:"4.0L V8 PHEV", transmission:"9-speed", drivetrain:"AWD", price:190000, image:"https://images.unsplash.com/photo-1619767886558-efdc7b9af5b3?w=800" },
+      { id:21, brand:"Mercedes‑AMG", model:"EQE 53", trim:"SUV", powertrain:"Electric", hp:677, torque:738, zeroTo60:3.4, topSpeed:149, engine:"Dual Motor EV", transmission:"1-speed", drivetrain:"AWD", price:110000, image:"https://images.unsplash.com/photo-1669023624248-8b6b8b0b6b5c?w=800" },
+      
+      // Porsche
+      { id:22, brand:"Porsche", model:"911 Carrera", trim:"Base", powertrain:"ICE", hp:388, torque:331, zeroTo60:3.9, topSpeed:182, engine:"3.0L Twin-Turbo Flat-6", transmission:"8-speed PDK", drivetrain:"RWD", price:116400, image:"https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=800" },
+      { id:23, brand:"Porsche", model:"911 Carrera GTS", trim:"Coupe", powertrain:"ICE", hp:473, torque:420, zeroTo60:3.2, topSpeed:193, engine:"3.6L Turbo Flat-6", transmission:"8-speed PDK", drivetrain:"RWD", price:153000, image:"https://images.unsplash.com/photo-1603584173870-7f23fdae1b7c?w=800" },
+      { id:24, brand:"Porsche", model:"911 Turbo", trim:"Coupe", powertrain:"ICE", hp:572, torque:553, zeroTo60:2.7, topSpeed:199, engine:"3.8L Twin-Turbo Flat-6", transmission:"8-speed PDK", drivetrain:"AWD", price:198850, image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800" },
+      { id:25, brand:"Porsche", model:"911 Turbo S", trim:"Coupe", powertrain:"ICE", hp:640, torque:590, zeroTo60:2.6, topSpeed:205, engine:"3.8L Twin-Turbo", transmission:"8-speed PDK", drivetrain:"AWD", price:231400, image:"https://images.unsplash.com/photo-1619405399517-d7fce0f0f0f0?w=800" },
+      { id:26, brand:"Porsche", model:"911 GT3", trim:"Touring", powertrain:"ICE", hp:502, torque:346, zeroTo60:3.2, topSpeed:199, engine:"4.0L Flat-6", transmission:"6-speed manual", drivetrain:"RWD", price:184550, image:"https://images.unsplash.com/photo-1601295467220-4e2f1d1c1b4b?w=800" },
+      { id:27, brand:"Porsche", model:"911 GT3 RS", trim:"Weissach", powertrain:"ICE", hp:518, torque:343, zeroTo60:3.0, topSpeed:184, engine:"4.0L Flat-6", transmission:"7-speed PDK", drivetrain:"RWD", price:242100, image:"https://images.unsplash.com/photo-1626668893632-8f8b8b8b8b8b?w=800" },
+      { id:28, brand:"Porsche", model:"911 Targa 4 GTS", trim:"Targa", powertrain:"ICE", hp:473, torque:420, zeroTo60:3.4, topSpeed:191, engine:"3.6L Turbo", transmission:"8-speed PDK", drivetrain:"AWD", price:171000, image:"https://images.unsplash.com/photo-1610647752706-8b8b8b8b8b8b?w=800" },
+      { id:29, brand:"Porsche", model:"718 Cayman GT4 RS", trim:"RS", powertrain:"ICE", hp:493, torque:331, zeroTo60:3.2, topSpeed:196, engine:"4.0L Flat-6", transmission:"7-speed PDK", drivetrain:"RWD", price:161200, image:"https://images.unsplash.com/photo-1619767886558-efdc7b9af5b3?w=800" },
+      { id:30, brand:"Porsche", model:"Taycan Turbo S", trim:"Cross Turismo", powertrain:"Electric", hp:750, torque:774, zeroTo60:2.6, topSpeed:162, engine:"Dual Motor EV", transmission:"2-speed", drivetrain:"AWD", price:198950, image:"https://images.unsplash.com/photo-1611859266238-8e8b8b8b8b8b?w=800" },
+      { id:31, brand:"Porsche", model:"Panamera Turbo E-Hybrid", trim:"Executive", powertrain:"Hybrid", hp:670, torque:685, zeroTo60:3.0, topSpeed:196, engine:"4.0L V8 PHEV", transmission:"8-speed PDK", drivetrain:"AWD", price:160500, image:"https://images.unsplash.com/photo-1603584173870-7f23fdae1b7c?w=800" },
+      { id:32, brand:"Porsche", model:"Cayenne Turbo GT", trim:"Coupe", powertrain:"ICE", hp:650, torque:626, zeroTo60:3.1, topSpeed:189, engine:"4.0L V8", transmission:"8-speed", drivetrain:"AWD", price:190000, image:"https://images.unsplash.com/photo-1682695797221-8e3f3c7b3b3e?w=800" },
+      
+      // Toyota Supra
+      { id:33, brand:"Toyota", model:"GR Supra 2.0", trim:"Base", powertrain:"ICE", hp:255, torque:295, zeroTo60:5.0, topSpeed:155, engine:"2.0L Turbo I4", transmission:"8-speed automatic", drivetrain:"RWD", price:46500, image:"https://images.unsplash.com/photo-1625048144445-8b8b8b8b8b8b?w=800" },
+      { id:34, brand:"Toyota", model:"GR Supra 3.0", trim:"Premium", powertrain:"ICE", hp:382, torque:368, zeroTo60:3.9, topSpeed:155, engine:"3.0L Turbo I6", transmission:"8-speed automatic", drivetrain:"RWD", price:55650, image:"https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800" },
+      { id:35, brand:"Toyota", model:"GR Supra", trim:"45th Anniversary", powertrain:"ICE", hp:382, torque:368, zeroTo60:3.9, topSpeed:155, engine:"3.0L Turbo I6", transmission:"6-speed manual", drivetrain:"RWD", price:59800, image:"https://images.unsplash.com/photo-1606664515524-ed2f786a0a3c?w=800" },
+      { id:36, brand:"Toyota", model:"GR Supra", trim:"A91-MT", powertrain:"ICE", hp:382, torque:368, zeroTo60:3.9, topSpeed:155, engine:"3.0L Turbo I6", transmission:"6-speed manual", drivetrain:"RWD", price:59440, image:"https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800" },
+      
+      // Dodge
+      { id:37, brand:"Dodge", model:"Challenger SRT Hellcat", trim:"Jailbreak", powertrain:"ICE", hp:807, torque:707, zeroTo60:3.4, topSpeed:203, engine:"6.2L Supercharged V8", transmission:"8-speed automatic", drivetrain:"RWD", price:82600, image:"https://images.unsplash.com/photo-1584345604476-8ec5f5c1a3b2?w=800" },
+      { id:38, brand:"Dodge", model:"Charger SRT Hellcat", trim:"Redeye Widebody", powertrain:"ICE", hp:797, torque:707, zeroTo60:3.5, topSpeed:203, engine:"6.2L Supercharged V8", transmission:"8-speed", drivetrain:"RWD", price:87300, image:"https://images.unsplash.com/photo-1612544409025-8b8b8b8b8b8b?w=800" },
+      { id:39, brand:"Dodge", model:"Challenger Scat Pack", trim:"Widebody", powertrain:"ICE", hp:485, torque:475, zeroTo60:4.2, topSpeed:175, engine:"6.4L HEMI V8", transmission:"6-speed manual", drivetrain:"RWD", price:56640, image:"https://images.unsplash.com/photo-1603584173870-7f23fdae1b7c?w=800" },
+      { id:40, brand:"Dodge", model:"Durango SRT Hellcat", trim:"Premium", powertrain:"ICE", hp:710, torque:645, zeroTo60:3.5, topSpeed:180, engine:"6.2L Supercharged V8", transmission:"8-speed", drivetrain:"AWD", price:98400, image:"https://images.unsplash.com/photo-1682695797221-8e3f3c7b3b3e?w=800" },
+      { id:41, brand:"Dodge", model:"Charger Daytona SRT", trim:"Banshee", powertrain:"Electric", hp:670, torque:627, zeroTo60:3.3, topSpeed:165, engine:"Dual Motor EV", transmission:"1-speed", drivetrain:"AWD", price:79995, image:"https://images.unsplash.com/photo-1669023624248-8b6b8b0b6b5c?w=800" }
     ];
 
-    // Auth State Management
-    let currentUser = JSON.parse(localStorage.getItem('darxzinUser')) || null;
-    
+    // State Management
     let state = {
       brand: 'all',
       powertrain: 'all',
@@ -553,6 +590,7 @@
       search: ''
     };
 
+    // DOM Elements
     const welcomePage = document.getElementById('welcomePage');
     const mainContent = document.getElementById('mainContent');
     const vehicleGrid = document.getElementById('vehicleGrid');
@@ -560,13 +598,11 @@
     const carModal = document.getElementById('carModal');
     const modalContent = document.getElementById('modalContent');
     const loginModal = document.getElementById('loginModal');
-    const registerModal = document.getElementById('registerModal');
     const policyModal = document.getElementById('policyModal');
     const policyContent = document.getElementById('policyContent');
     const toastContainer = document.getElementById('toastContainer');
-    const authButtonArea = document.getElementById('authButtonArea');
 
-    // Toast Notification
+    // Toast Notification Function
     function showToast(message, type = 'success') {
       const toast = document.createElement('div');
       toast.className = 'toast-notification glass-morphism rounded-2xl p-6 shadow-2xl border border-gold-500/30 max-w-md';
@@ -577,8 +613,10 @@
             <p class="font-bold text-lg gold-text">${type === 'success' ? 'Congratulations!' : 'Success!'}</p>
             <p class="text-sm dark:text-gray-300 text-gray-700 mt-1">${message}</p>
           </div>
-        </div>`;
+        </div>
+      `;
       toastContainer.appendChild(toast);
+      
       setTimeout(() => {
         toast.style.opacity = '0';
         toast.style.transition = 'opacity 0.5s ease';
@@ -586,87 +624,15 @@
       }, 4000);
     }
 
-    // Update Auth UI based on login state
-    function updateAuthUI() {
-      if (currentUser) {
-        authButtonArea.innerHTML = `
-          <div class="relative">
-            <button id="profileBtn" class="flex items-center space-x-2 advanced-btn bg-gold-500/20 border border-gold-500 text-gold-500 px-4 py-2 rounded-full font-semibold text-sm hover:bg-gold-500 hover:text-black transition-all">
-              <span>👤 ${currentUser.name.split(' ')[0]}</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-              </svg>
-            </button>
-            <div id="profileDropdown" class="profile-dropdown hidden absolute right-0 mt-2 w-48 dark:bg-dark-800 bg-white border dark:border-gold-500/30 border-gray-300 rounded-xl shadow-2xl overflow-hidden z-50">
-              <div class="p-2 space-y-1">
-                <p class="px-4 py-2 text-sm dark:text-gray-400 text-gray-600">${currentUser.email}</p>
-                <hr class="dark:border-gray-700 border-gray-200">
-                <button id="logoutBtn" class="w-full text-left px-4 py-2 rounded-lg hover:bg-red-500/20 text-red-500 transition-colors text-sm">Sign Out</button>
-              </div>
-            </div>
-          </div>`;
-        
-        // Profile dropdown toggle
-        setTimeout(() => {
-          document.getElementById('profileBtn').addEventListener('click', (e) => {
-            e.stopPropagation();
-            document.getElementById('profileDropdown').classList.toggle('hidden');
-          });
-          
-          document.getElementById('logoutBtn').addEventListener('click', () => {
-            logout();
-          });
-        }, 100);
-      } else {
-        authButtonArea.innerHTML = `
-          <button id="loginBtn" class="advanced-btn bg-gold-500 text-black px-6 py-2 rounded-full font-semibold text-sm hover:bg-gold-400 transition-colors">
-            Sign In
-          </button>`;
-        
-        setTimeout(() => {
-          document.getElementById('loginBtn').addEventListener('click', () => {
-            loginModal.classList.remove('hidden');
-            loginModal.classList.add('flex');
-          });
-        }, 100);
-      }
-    }
-
-    // Logout function
-    function logout() {
-      currentUser = null;
-      localStorage.removeItem('darxzinUser');
-      updateAuthUI();
-      showToast('You have been signed out. See you soon!', 'success');
-      document.getElementById('profileDropdown')?.classList.add('hidden');
-    }
-
-    // Welcome Page
+    // Welcome Page Logic
     setTimeout(() => {
       welcomePage.style.opacity = '0';
       welcomePage.style.transition = 'opacity 1s ease';
       setTimeout(() => {
         welcomePage.classList.add('hidden');
         mainContent.classList.remove('hidden');
-        updateAuthUI();
-        renderVehicles();
       }, 1000);
     }, 2500);
-
-    // Particle System
-    function createParticles() {
-      const particlesContainer = document.getElementById('particles');
-      if (!particlesContainer) return;
-      for (let i = 0; i < 20; i++) {
-        const particle = document.createElement('div');
-        particle.className = 'particle';
-        particle.style.left = Math.random() * 100 + '%';
-        particle.style.top = Math.random() * 100 + '%';
-        particle.style.animationDelay = Math.random() * 3 + 's';
-        particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
-        particlesContainer.appendChild(particle);
-      }
-    }
 
     // Theme Toggle
     const themeToggle = document.getElementById('themeToggle');
@@ -686,16 +652,25 @@
       }
     });
 
+    // Load saved theme
     if (localStorage.getItem('theme') === 'light') {
       document.documentElement.classList.remove('dark');
       moonIcon.classList.add('hidden');
       sunIcon.classList.remove('hidden');
     }
 
+    // Filter Functions
     function getFilteredVehicles() {
       let result = [...vehicles];
-      if (state.brand !== 'all') result = result.filter(v => v.brand === state.brand);
-      if (state.powertrain !== 'all') result = result.filter(v => v.powertrain === state.powertrain);
+      
+      if (state.brand !== 'all') {
+        result = result.filter(v => v.brand === state.brand);
+      }
+      
+      if (state.powertrain !== 'all') {
+        result = result.filter(v => v.powertrain === state.powertrain);
+      }
+      
       if (state.search.trim()) {
         const query = state.search.toLowerCase();
         result = result.filter(v => 
@@ -705,33 +680,36 @@
           v.trim.toLowerCase().includes(query)
         );
       }
+      
       if (state.sort === 'price') {
         result.sort((a, b) => state.sortDirection.price ? a.price - b.price : b.price - a.price);
       } else if (state.sort === 'power') {
         result.sort((a, b) => state.sortDirection.power ? a.hp - b.hp : b.hp - a.hp);
       }
+      
       return result;
     }
 
-    // Simple instant render - NO animations, NO observers, NO delays
+    // Render Vehicles
     function renderVehicles() {
       const filtered = getFilteredVehicles();
       
       if (filtered.length === 0) {
-        vehicleGrid.innerHTML = `<div class="col-span-full text-center py-20"><p class="text-2xl dark:text-gray-400 text-gray-600">No vehicles match your criteria</p></div>`;
+        vehicleGrid.innerHTML = `
+          <div class="col-span-full text-center py-20">
+            <p class="text-2xl dark:text-gray-400 text-gray-600">No vehicles match your criteria</p>
+          </div>`;
         return;
       }
       
-      // Using DocumentFragment for better performance
-      const fragment = document.createDocumentFragment();
-      const tempDiv = document.createElement('div');
-      
-      tempDiv.innerHTML = filtered.map(car => `
-        <div class="car-card glass-morphism rounded-2xl overflow-hidden group" onclick="openCarModal(${car.id})">
+      vehicleGrid.innerHTML = filtered.map(car => `
+        <div class="car-card glass-morphism rounded-2xl overflow-hidden cursor-pointer group" onclick="openCarModal(${car.id})">
           <div class="h-56 overflow-hidden relative">
-            <img src="${car.image}" alt="${car.model}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" width="400" height="224">
+            <img src="${car.image}" alt="${car.model}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
             <div class="absolute top-4 left-4">
-              <span class="dark:bg-dark-950/80 bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold">${car.powertrain}</span>
+              <span class="dark:bg-dark-950/80 bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold">
+                ${car.powertrain}
+              </span>
             </div>
           </div>
           <div class="p-6">
@@ -749,236 +727,249 @@
           </div>
         </div>
       `).join('');
-      
-      vehicleGrid.innerHTML = '';
-      while (tempDiv.firstChild) {
-        vehicleGrid.appendChild(tempDiv.firstChild);
-      }
     }
 
+    // Car Detail Modal with Working Inquire Button
     window.openCarModal = function(carId) {
       const car = vehicles.find(v => v.id === carId);
       if (!car) return;
+      
       modalContent.innerHTML = `
         <div class="grid md:grid-cols-2 gap-8">
           <div class="rounded-2xl overflow-hidden">
-            <img src="${car.image.replace('w=400', 'w=800')}" alt="${car.model}" class="w-full h-full object-cover">
+            <img src="${car.image}" alt="${car.model}" class="w-full h-full object-cover">
           </div>
           <div class="space-y-6">
-            <div><span class="text-sm gold-text">${car.brand}</span><h2 class="font-display text-3xl font-bold mt-2">${car.model}</h2><p class="text-xl dark:text-gray-300 text-gray-700">${car.trim}</p></div>
+            <div>
+              <span class="text-sm gold-text">${car.brand}</span>
+              <h2 class="font-display text-3xl font-bold mt-2">${car.model}</h2>
+              <p class="text-xl dark:text-gray-300 text-gray-700">${car.trim}</p>
+            </div>
+            
             <div class="grid grid-cols-2 gap-4">
-              <div class="dark:bg-dark-800 bg-gray-100 p-4 rounded-xl"><p class="text-sm dark:text-gray-400 text-gray-600">Power</p><p class="text-2xl font-bold">${car.hp} hp</p></div>
-              <div class="dark:bg-dark-800 bg-gray-100 p-4 rounded-xl"><p class="text-sm dark:text-gray-400 text-gray-600">Torque</p><p class="text-2xl font-bold">${car.torque} lb-ft</p></div>
-              <div class="dark:bg-dark-800 bg-gray-100 p-4 rounded-xl"><p class="text-sm dark:text-gray-400 text-gray-600">0-60 mph</p><p class="text-2xl font-bold">${car.zeroTo60}s</p></div>
-              <div class="dark:bg-dark-800 bg-gray-100 p-4 rounded-xl"><p class="text-sm dark:text-gray-400 text-gray-600">Top Speed</p><p class="text-2xl font-bold">${car.topSpeed} mph</p></div>
+              <div class="dark:bg-dark-800 bg-gray-100 p-4 rounded-xl">
+                <p class="text-sm dark:text-gray-400 text-gray-600">Power</p>
+                <p class="text-2xl font-bold">${car.hp} hp</p>
+              </div>
+              <div class="dark:bg-dark-800 bg-gray-100 p-4 rounded-xl">
+                <p class="text-sm dark:text-gray-400 text-gray-600">Torque</p>
+                <p class="text-2xl font-bold">${car.torque} lb-ft</p>
+              </div>
+              <div class="dark:bg-dark-800 bg-gray-100 p-4 rounded-xl">
+                <p class="text-sm dark:text-gray-400 text-gray-600">0-60 mph</p>
+                <p class="text-2xl font-bold">${car.zeroTo60}s</p>
+              </div>
+              <div class="dark:bg-dark-800 bg-gray-100 p-4 rounded-xl">
+                <p class="text-sm dark:text-gray-400 text-gray-600">Top Speed</p>
+                <p class="text-2xl font-bold">${car.topSpeed} mph</p>
+              </div>
             </div>
+            
             <div class="space-y-3">
-              <div class="flex justify-between"><span class="dark:text-gray-400 text-gray-600">Engine</span><span class="font-semibold">${car.engine}</span></div>
-              <div class="flex justify-between"><span class="dark:text-gray-400 text-gray-600">Transmission</span><span class="font-semibold">${car.transmission}</span></div>
-              <div class="flex justify-between"><span class="dark:text-gray-400 text-gray-600">Drivetrain</span><span class="font-semibold">${car.drivetrain}</span></div>
+              <div class="flex justify-between">
+                <span class="dark:text-gray-400 text-gray-600">Engine</span>
+                <span class="font-semibold">${car.engine}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="dark:text-gray-400 text-gray-600">Transmission</span>
+                <span class="font-semibold">${car.transmission}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="dark:text-gray-400 text-gray-600">Drivetrain</span>
+                <span class="font-semibold">${car.drivetrain}</span>
+              </div>
             </div>
+            
             <div class="flex items-center justify-between pt-4 border-t dark:border-gold-500/20 border-gray-200">
               <span class="text-3xl font-bold gold-text">$${car.price.toLocaleString()}</span>
-              <button onclick="inquireNow('${car.model}', '${car.trim}', ${car.price})" class="advanced-btn gold-gradient text-black px-6 py-3 rounded-full font-bold">Inquire Now</button>
+              <button onclick="inquireNow('${car.model}', '${car.trim}', ${car.price})" class="advanced-btn gold-gradient text-black px-6 py-3 rounded-full font-bold">
+                Inquire Now
+              </button>
             </div>
           </div>
-        </div>`;
+        </div>
+      `;
+      
       carModal.classList.remove('hidden');
       carModal.classList.add('flex');
     };
 
+    // Inquire Now Function
     window.inquireNow = function(model, trim, price) {
-      showToast(`Thank you for your interest in the ${model} ${trim}! Our concierge team will contact you shortly.`, 'success');
+      showToast(`Thank you for your interest in the ${model} ${trim}! Our concierge team will contact you shortly about this $${price.toLocaleString()} vehicle.`, 'success');
       carModal.classList.add('hidden');
       carModal.classList.remove('flex');
     };
 
     // Modal Close Handlers
-    document.getElementById('closeModal').addEventListener('click', () => { carModal.classList.add('hidden'); carModal.classList.remove('flex'); });
-    document.getElementById('closeLogin').addEventListener('click', () => { loginModal.classList.add('hidden'); loginModal.classList.remove('flex'); });
-    document.getElementById('closeRegister').addEventListener('click', () => { registerModal.classList.add('hidden'); registerModal.classList.remove('flex'); });
-    document.getElementById('closePolicy').addEventListener('click', () => { policyModal.classList.add('hidden'); policyModal.classList.remove('flex'); });
-
-    // Login/Register flow
-    document.getElementById('registerBtn').addEventListener('click', () => { 
-      loginModal.classList.add('hidden'); 
-      loginModal.classList.remove('flex'); 
-      registerModal.classList.remove('hidden'); 
-      registerModal.classList.add('flex'); 
-    });
-    
-    document.getElementById('switchToLogin').addEventListener('click', () => { 
-      registerModal.classList.add('hidden'); 
-      registerModal.classList.remove('flex'); 
-      loginModal.classList.remove('hidden'); 
-      loginModal.classList.add('flex'); 
+    document.getElementById('closeModal').addEventListener('click', () => {
+      carModal.classList.add('hidden');
+      carModal.classList.remove('flex');
     });
 
-    // Login Form - Save session
+    document.getElementById('closeLogin').addEventListener('click', () => {
+      loginModal.classList.add('hidden');
+      loginModal.classList.remove('flex');
+    });
+
+    document.getElementById('closePolicy').addEventListener('click', () => {
+      policyModal.classList.add('hidden');
+      policyModal.classList.remove('flex');
+    });
+
+    // Login Modal
+    document.getElementById('loginBtn').addEventListener('click', () => {
+      loginModal.classList.remove('hidden');
+      loginModal.classList.add('flex');
+    });
+
+    // Login Form Submission with Custom Message
     document.getElementById('loginForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const email = e.target.querySelector('input[type="email"]').value;
-      const password = e.target.querySelector('input[type="password"]').value;
-      
-      // Simple auth - in production would validate against backend
-      currentUser = {
-        name: email.split('@')[0],
-        email: email,
-        loggedInAt: new Date().toISOString()
-      };
-      
-      localStorage.setItem('darxzinUser', JSON.stringify(currentUser));
-      updateAuthUI();
-      showToast(`Welcome back! You're now signed in to DARXZIN MOTORS.`, 'success');
+      showToast(`Congratulations ${email}! Now you're a part of DARXZIN MOTORS family. Welcome to the world of luxury performance!`, 'success');
       loginModal.classList.add('hidden');
       loginModal.classList.remove('flex');
       e.target.reset();
     });
 
-    // Register Form - Save session
-    document.getElementById('registerForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = e.target.querySelector('input[type="text"]').value;
-      const email = e.target.querySelector('input[type="email"]').value;
-      const password = e.target.querySelectorAll('input[type="password"]')[0].value;
-      const confirmPassword = e.target.querySelectorAll('input[type="password"]')[1].value;
-      
-      if (password !== confirmPassword) {
-        showToast('Passwords do not match!', 'error');
-        return;
-      }
-      
-      currentUser = {
-        name: name,
-        email: email,
-        loggedInAt: new Date().toISOString()
-      };
-      
-      localStorage.setItem('darxzinUser', JSON.stringify(currentUser));
-      updateAuthUI();
-      showToast(`Congratulations ${name}! Your account has been created. Welcome to DARXZIN MOTORS! 🎉`, 'success');
-      registerModal.classList.add('hidden');
-      registerModal.classList.remove('flex');
-      e.target.reset();
-    });
-
     // Policy Modal
     window.openPolicy = function(type) {
-      policyContent.innerHTML = type === 'privacy' ? 
-        `<h2 class="font-display text-3xl font-bold mb-6 gold-text">Privacy Policy</h2><div class="space-y-4 dark:text-gray-300 text-gray-700"><p>At DARXZIN MOTORS, we take your privacy seriously.</p><h3 class="font-bold text-xl mt-6">Information Collection</h3><p>We collect information you provide directly.</p><h3 class="font-bold text-xl mt-6">Data Protection</h3><p>We implement industry-standard security measures.</p></div>` :
-        `<h2 class="font-display text-3xl font-bold mb-6 gold-text">Terms & Conditions</h2><div class="space-y-4 dark:text-gray-300 text-gray-700"><p>Welcome to DARXZIN MOTORS.</p><h3 class="font-bold text-xl mt-6">Use of Service</h3><p>Users must be 18 years or older.</p><h3 class="font-bold text-xl mt-6">Intellectual Property</h3><p>All content is protected by copyright laws.</p></div>`;
+      if (type === 'privacy') {
+        policyContent.innerHTML = `
+          <h2 class="font-display text-3xl font-bold mb-6 gold-text">Privacy Policy</h2>
+          <div class="space-y-4 dark:text-gray-300 text-gray-700">
+            <p>At DARXZIN MOTORS, we take your privacy seriously. This policy describes how we collect, use, and protect your personal information.</p>
+            <h3 class="font-bold text-xl mt-6">Information Collection</h3>
+            <p>We collect information you provide directly, such as when you create an account, make a purchase, or contact us for support.</p>
+            <h3 class="font-bold text-xl mt-6">Data Usage</h3>
+            <p>Your information helps us personalize your experience, process transactions, and improve our services.</p>
+            <h3 class="font-bold text-xl mt-6">Data Protection</h3>
+            <p>We implement industry-standard security measures to protect your personal information.</p>
+          </div>`;
+      } else {
+        policyContent.innerHTML = `
+          <h2 class="font-display text-3xl font-bold mb-6 gold-text">Terms & Conditions</h2>
+          <div class="space-y-4 dark:text-gray-300 text-gray-700">
+            <p>Welcome to DARXZIN MOTORS. By accessing our website, you agree to these terms and conditions.</p>
+            <h3 class="font-bold text-xl mt-6">Use of Service</h3>
+            <p>Our platform provides automotive information and services. Users must be 18 years or older.</p>
+            <h3 class="font-bold text-xl mt-6">Intellectual Property</h3>
+            <p>All content, including vehicle data, images, and branding, is protected by copyright laws.</p>
+            <h3 class="font-bold text-xl mt-6">Limitation of Liability</h3>
+            <p>DARXZIN MOTORS provides information for entertainment purposes. Vehicle specifications may vary.</p>
+          </div>`;
+      }
+      
       policyModal.classList.remove('hidden');
       policyModal.classList.add('flex');
     };
 
-    // Dropdown Handlers
+    // Advanced Dropdown Handlers with Fixed Z-Index
     const brandDropdown = document.getElementById('brandDropdown');
     const powertrainDropdown = document.getElementById('powertrainDropdown');
     
-    document.getElementById('brandFilterBtn').addEventListener('click', (e) => { 
-      e.stopPropagation(); 
-      brandDropdown.classList.toggle('hidden'); 
-      powertrainDropdown.classList.add('hidden'); 
-    });
-    
-    document.getElementById('powertrainFilterBtn').addEventListener('click', (e) => { 
-      e.stopPropagation(); 
-      powertrainDropdown.classList.toggle('hidden'); 
-      brandDropdown.classList.add('hidden'); 
+    document.getElementById('brandFilterBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      brandDropdown.classList.toggle('hidden');
+      powertrainDropdown.classList.add('hidden');
     });
 
+    document.getElementById('powertrainFilterBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      powertrainDropdown.classList.toggle('hidden');
+      brandDropdown.classList.add('hidden');
+    });
+
+    // Brand Selection
     document.querySelectorAll('.brand-option').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         state.brand = e.target.dataset.brand;
-        document.getElementById('brandFilterBtn').querySelector('span').textContent = state.brand === 'all' ? 'Select Brand' : state.brand;
+        document.getElementById('brandFilterBtn').querySelector('span').textContent = 
+          state.brand === 'all' ? 'Select Brand' : state.brand;
         brandDropdown.classList.add('hidden');
         renderVehicles();
       });
     });
 
+    // Powertrain Selection
     document.querySelectorAll('.powertrain-option').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         state.powertrain = e.target.dataset.powertrain;
-        document.getElementById('powertrainFilterBtn').querySelector('span').textContent = state.powertrain === 'all' ? 'Powertrain Type' : e.target.textContent;
+        document.getElementById('powertrainFilterBtn').querySelector('span').textContent = 
+          state.powertrain === 'all' ? 'Powertrain Type' : e.target.textContent;
         powertrainDropdown.classList.add('hidden');
         renderVehicles();
       });
     });
 
-    // Close dropdowns and profile dropdown on outside click
+    // Close dropdowns on outside click
     document.addEventListener('click', (e) => {
       if (!e.target.closest('.dropdown-container')) {
         brandDropdown.classList.add('hidden');
         powertrainDropdown.classList.add('hidden');
       }
-      if (!e.target.closest('#profileBtn') && !e.target.closest('#profileDropdown')) {
-        const profileDropdown = document.getElementById('profileDropdown');
-        if (profileDropdown) profileDropdown.classList.add('hidden');
-      }
     });
 
-    // Search with debounce
+    // Search with Debounce
     let searchTimeout;
-    searchInput.addEventListener('input', (e) => { 
-      clearTimeout(searchTimeout); 
-      searchTimeout = setTimeout(() => { 
-        state.search = e.target.value; 
-        renderVehicles(); 
-      }, 200); 
+    searchInput.addEventListener('input', (e) => {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => {
+        state.search = e.target.value;
+        renderVehicles();
+      }, 300);
     });
 
-    // Sort handlers
+    // Sort Handlers
     document.getElementById('sortByPrice').addEventListener('click', function() {
-      state.sortDirection.price = !state.sortDirection.price; 
+      state.sortDirection.price = !state.sortDirection.price;
       state.sort = 'price';
       this.textContent = `Price ${state.sortDirection.price ? '↑' : '↓'}`;
-      document.getElementById('sortByPower').textContent = 'Power ↑↓'; 
+      document.getElementById('sortByPower').textContent = 'Power ↑↓';
       renderVehicles();
     });
 
     document.getElementById('sortByPower').addEventListener('click', function() {
-      state.sortDirection.power = !state.sortDirection.power; 
+      state.sortDirection.power = !state.sortDirection.power;
       state.sort = 'power';
       this.textContent = `Power ${state.sortDirection.power ? '↑' : '↓'}`;
-      document.getElementById('sortByPrice').textContent = 'Price ↑↓'; 
+      document.getElementById('sortByPrice').textContent = 'Price ↑↓';
       renderVehicles();
     });
 
-    // Contact form
-    document.getElementById('contactForm').addEventListener('submit', (e) => { 
-      e.preventDefault(); 
-      showToast('Thank you for your message! Our concierge team will contact you within 24 hours.', 'success'); 
-      e.target.reset(); 
+    // Contact Form
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('Thank you for your message! Our concierge team will contact you within 24 hours.', 'success');
+      e.target.reset();
     });
 
     // Modal backdrop clicks
-    [carModal, loginModal, registerModal, policyModal].forEach(modal => {
-      modal.addEventListener('click', (e) => { 
-        if (e.target === modal) { 
-          modal.classList.add('hidden'); 
-          modal.classList.remove('flex'); 
-        } 
+    [carModal, loginModal, policyModal].forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
       });
     });
 
     // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        [carModal, loginModal, registerModal, policyModal].forEach(modal => { 
-          modal.classList.add('hidden'); 
-          modal.classList.remove('flex'); 
+        [carModal, loginModal, policyModal].forEach(modal => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
         });
-        brandDropdown.classList.add('hidden'); 
+        brandDropdown.classList.add('hidden');
         powertrainDropdown.classList.add('hidden');
-        const profileDropdown = document.getElementById('profileDropdown');
-        if (profileDropdown) profileDropdown.classList.add('hidden');
       }
     });
 
-    // Initialize
-    createParticles();
+    // Initial Render
     renderVehicles();
   </script>
 </body>
