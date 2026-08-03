@@ -172,6 +172,17 @@
       transform: rotate(180deg);
     }
     
+    /* Dropdown z-index fix */
+    .dropdown-container {
+      position: relative;
+      z-index: 50;
+    }
+    
+    .dropdown-menu {
+      z-index: 100 !important;
+      position: absolute;
+    }
+    
     /* Scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
@@ -212,10 +223,56 @@
       0% { width: 0%; }
       100% { width: 100%; }
     }
+
+    /* Hero background */
+    .hero-section {
+      background-image: url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+    }
+    
+    .hero-overlay {
+      background: rgba(0, 0, 0, 0.7);
+      position: absolute;
+      inset: 0;
+    }
+    
+    .dark .hero-overlay {
+      background: rgba(10, 11, 13, 0.85);
+    }
+    
+    .light .hero-overlay {
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Notification Toast */
+    .toast-notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 200;
+      animation: slideInRight 0.5s ease;
+    }
+    
+    @keyframes slideInRight {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
   </style>
 </head>
 <body class="font-body transition-colors duration-300 dark:bg-dark-950 dark:text-white bg-gray-50 text-gray-900">
   
+  <!-- Toast Notification Container -->
+  <div id="toastContainer"></div>
+
   <!-- Welcome Page -->
   <div id="welcomePage" class="fixed inset-0 z-[100] flex items-center justify-center welcome-overlay dark:bg-dark-950 bg-white">
     <div class="text-center space-y-8">
@@ -234,7 +291,7 @@
   <div id="mainContent" class="hidden">
     
     <!-- Navigation -->
-    <nav class="glass-morphism sticky top-0 z-50 px-6 py-4">
+    <nav class="glass-morphism sticky top-0 z-[60] px-6 py-4">
       <div class="max-w-7xl mx-auto flex items-center justify-between">
         <div class="flex items-center space-x-8">
           <h1 class="font-display text-2xl font-bold gold-text">DARXZIN</h1>
@@ -263,20 +320,18 @@
       </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <div class="absolute inset-0 dark:bg-dark-950 bg-gray-50">
-        <div class="absolute inset-0 bg-gradient-to-br from-gold-500/10 to-transparent"></div>
-      </div>
+    <!-- Hero Section with Background Image -->
+    <section id="home" class="hero-section relative min-h-screen flex items-center justify-center overflow-hidden">
+      <div class="hero-overlay"></div>
       <div class="relative z-10 text-center px-4">
-        <h1 class="font-display text-6xl md:text-8xl font-black mb-6 gold-text animate-float">
+        <h1 class="font-display text-6xl md:text-8xl font-black mb-6 gold-text animate-float drop-shadow-2xl">
           DARXZIN MOTORS
         </h1>
-        <p class="text-xl md:text-2xl dark:text-gray-300 text-gray-700 mb-8 font-elegant">
+        <p class="text-xl md:text-2xl dark:text-gray-200 text-gray-800 mb-8 font-elegant drop-shadow-lg">
           Where Performance Meets Luxury
         </p>
-        <button onclick="document.getElementById('inventory').scrollIntoView()" 
-                class="advanced-btn gold-gradient text-black px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform">
+        <button onclick="document.getElementById('inventory').scrollIntoView({behavior: 'smooth'})" 
+                class="advanced-btn gold-gradient text-black px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform shadow-2xl">
           Explore Collection
         </button>
       </div>
@@ -287,7 +342,7 @@
       <h2 class="font-display text-4xl font-bold text-center mb-12 gold-text">Performance Collection</h2>
       
       <!-- Advanced Search & Filters -->
-      <div class="glass-morphism rounded-3xl p-6 md:p-8 mb-12 space-y-6">
+      <div class="glass-morphism rounded-3xl p-6 md:p-8 mb-12 space-y-6 relative z-40">
         <!-- Search Bar -->
         <div class="relative">
           <input type="text" id="searchInput" 
@@ -298,17 +353,17 @@
           </svg>
         </div>
         
-        <!-- Advanced Filter Buttons -->
+        <!-- Advanced Filter Buttons with Fixed Z-Index -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <!-- Brand Filter -->
-          <div class="relative group">
-            <button id="brandFilterBtn" class="advanced-btn w-full dark:bg-dark-800 bg-white border dark:border-gold-500/30 border-gray-300 rounded-xl px-4 py-3 text-left flex justify-between items-center hover:border-gold-500 transition-all">
+          <div class="dropdown-container">
+            <button id="brandFilterBtn" class="advanced-btn w-full dark:bg-dark-800 bg-white border dark:border-gold-500/30 border-gray-300 rounded-xl px-4 py-3 text-left flex justify-between items-center hover:border-gold-500 transition-all relative z-50">
               <span>Select Brand</span>
-              <svg class="w-5 h-5 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
               </svg>
             </button>
-            <div id="brandDropdown" class="hidden absolute z-50 w-full mt-2 dark:bg-dark-800 bg-white border dark:border-gold-500/30 border-gray-300 rounded-xl shadow-2xl overflow-hidden">
+            <div id="brandDropdown" class="dropdown-menu hidden w-full mt-2 dark:bg-dark-800 bg-white border dark:border-gold-500/30 border-gray-300 rounded-xl shadow-2xl overflow-hidden">
               <div class="p-2 space-y-1">
                 <button class="brand-option w-full text-left px-4 py-2 rounded-lg hover:bg-gold-500/20 transition-colors" data-brand="all">All Brands</button>
                 <button class="brand-option w-full text-left px-4 py-2 rounded-lg hover:bg-gold-500/20 transition-colors" data-brand="BMW">BMW</button>
@@ -321,14 +376,14 @@
           </div>
           
           <!-- Powertrain Filter -->
-          <div class="relative group">
-            <button id="powertrainFilterBtn" class="advanced-btn w-full dark:bg-dark-800 bg-white border dark:border-gold-500/30 border-gray-300 rounded-xl px-4 py-3 text-left flex justify-between items-center hover:border-gold-500 transition-all">
+          <div class="dropdown-container">
+            <button id="powertrainFilterBtn" class="advanced-btn w-full dark:bg-dark-800 bg-white border dark:border-gold-500/30 border-gray-300 rounded-xl px-4 py-3 text-left flex justify-between items-center hover:border-gold-500 transition-all relative z-50">
               <span>Powertrain Type</span>
-              <svg class="w-5 h-5 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
               </svg>
             </button>
-            <div id="powertrainDropdown" class="hidden absolute z-50 w-full mt-2 dark:bg-dark-800 bg-white border dark:border-gold-500/30 border-gray-300 rounded-xl shadow-2xl overflow-hidden">
+            <div id="powertrainDropdown" class="dropdown-menu hidden w-full mt-2 dark:bg-dark-800 bg-white border dark:border-gold-500/30 border-gray-300 rounded-xl shadow-2xl overflow-hidden">
               <div class="p-2 space-y-1">
                 <button class="powertrain-option w-full text-left px-4 py-2 rounded-lg hover:bg-gold-500/20 transition-colors" data-powertrain="all">All Powertrains</button>
                 <button class="powertrain-option w-full text-left px-4 py-2 rounded-lg hover:bg-gold-500/20 transition-colors" data-powertrain="ICE">Internal Combustion</button>
@@ -339,7 +394,7 @@
           </div>
           
           <!-- Sort Options -->
-          <div class="flex space-x-2">
+          <div class="flex space-x-2 relative z-30">
             <button id="sortByPrice" class="advanced-btn flex-1 dark:bg-dark-800 bg-white border dark:border-gold-500/30 border-gray-300 rounded-xl px-4 py-3 hover:border-gold-500 transition-all text-sm">
               Price ↑↓
             </button>
@@ -351,7 +406,7 @@
       </div>
       
       <!-- Vehicle Grid -->
-      <div id="vehicleGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+      <div id="vehicleGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 relative z-10"></div>
     </section>
 
     <!-- About Section -->
@@ -432,7 +487,7 @@
   </div>
 
   <!-- Vehicle Detail Modal -->
-  <div id="carModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 modal-overlay">
+  <div id="carModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 modal-overlay">
     <div class="glass-morphism rounded-3xl w-full max-w-5xl max-h-[90vh] overflow-y-auto p-6 md:p-8 relative">
       <button id="closeModal" class="absolute top-5 right-5 text-2xl hover:text-gold-500 transition-colors">&times;</button>
       <div id="modalContent" class="space-y-6"></div>
@@ -440,7 +495,7 @@
   </div>
 
   <!-- Login Modal -->
-  <div id="loginModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 modal-overlay">
+  <div id="loginModal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 modal-overlay">
     <div class="glass-morphism rounded-3xl w-full max-w-md p-8 relative">
       <button id="closeLogin" class="absolute top-5 right-5 text-2xl hover:text-gold-500 transition-colors">&times;</button>
       <h2 class="font-display text-3xl font-bold text-center mb-8 gold-text">Welcome Back</h2>
@@ -464,7 +519,7 @@
   </div>
 
   <!-- Policy Modal -->
-  <div id="policyModal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 modal-overlay">
+  <div id="policyModal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 modal-overlay">
     <div class="glass-morphism rounded-3xl w-full max-w-3xl max-h-[90vh] overflow-y-auto p-8 relative">
       <button id="closePolicy" class="absolute top-5 right-5 text-2xl hover:text-gold-500 transition-colors">&times;</button>
       <div id="policyContent" class="prose dark:prose-invert max-w-none"></div>
@@ -545,6 +600,29 @@
     const loginModal = document.getElementById('loginModal');
     const policyModal = document.getElementById('policyModal');
     const policyContent = document.getElementById('policyContent');
+    const toastContainer = document.getElementById('toastContainer');
+
+    // Toast Notification Function
+    function showToast(message, type = 'success') {
+      const toast = document.createElement('div');
+      toast.className = 'toast-notification glass-morphism rounded-2xl p-6 shadow-2xl border border-gold-500/30 max-w-md';
+      toast.innerHTML = `
+        <div class="flex items-center space-x-4">
+          <div class="text-3xl">${type === 'success' ? '🎉' : '✅'}</div>
+          <div>
+            <p class="font-bold text-lg gold-text">${type === 'success' ? 'Congratulations!' : 'Success!'}</p>
+            <p class="text-sm dark:text-gray-300 text-gray-700 mt-1">${message}</p>
+          </div>
+        </div>
+      `;
+      toastContainer.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.5s ease';
+        setTimeout(() => toast.remove(), 500);
+      }, 4000);
+    }
 
     // Welcome Page Logic
     setTimeout(() => {
@@ -651,7 +729,7 @@
       `).join('');
     }
 
-    // Car Detail Modal
+    // Car Detail Modal with Working Inquire Button
     window.openCarModal = function(carId) {
       const car = vehicles.find(v => v.id === carId);
       if (!car) return;
@@ -704,7 +782,7 @@
             
             <div class="flex items-center justify-between pt-4 border-t dark:border-gold-500/20 border-gray-200">
               <span class="text-3xl font-bold gold-text">$${car.price.toLocaleString()}</span>
-              <button class="advanced-btn gold-gradient text-black px-6 py-3 rounded-full font-bold">
+              <button onclick="inquireNow('${car.model}', '${car.trim}', ${car.price})" class="advanced-btn gold-gradient text-black px-6 py-3 rounded-full font-bold">
                 Inquire Now
               </button>
             </div>
@@ -714,6 +792,13 @@
       
       carModal.classList.remove('hidden');
       carModal.classList.add('flex');
+    };
+
+    // Inquire Now Function
+    window.inquireNow = function(model, trim, price) {
+      showToast(`Thank you for your interest in the ${model} ${trim}! Our concierge team will contact you shortly about this $${price.toLocaleString()} vehicle.`, 'success');
+      carModal.classList.add('hidden');
+      carModal.classList.remove('flex');
     };
 
     // Modal Close Handlers
@@ -736,6 +821,16 @@
     document.getElementById('loginBtn').addEventListener('click', () => {
       loginModal.classList.remove('hidden');
       loginModal.classList.add('flex');
+    });
+
+    // Login Form Submission with Custom Message
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = e.target.querySelector('input[type="email"]').value;
+      showToast(`Congratulations ${email}! Now you're a part of DARXZIN MOTORS family. Welcome to the world of luxury performance!`, 'success');
+      loginModal.classList.add('hidden');
+      loginModal.classList.remove('flex');
+      e.target.reset();
     });
 
     // Policy Modal
@@ -770,26 +865,30 @@
       policyModal.classList.add('flex');
     };
 
-    // Advanced Dropdown Handlers
+    // Advanced Dropdown Handlers with Fixed Z-Index
+    const brandDropdown = document.getElementById('brandDropdown');
+    const powertrainDropdown = document.getElementById('powertrainDropdown');
+    
     document.getElementById('brandFilterBtn').addEventListener('click', (e) => {
       e.stopPropagation();
-      document.getElementById('brandDropdown').classList.toggle('hidden');
-      document.getElementById('powertrainDropdown').classList.add('hidden');
+      brandDropdown.classList.toggle('hidden');
+      powertrainDropdown.classList.add('hidden');
     });
 
     document.getElementById('powertrainFilterBtn').addEventListener('click', (e) => {
       e.stopPropagation();
-      document.getElementById('powertrainDropdown').classList.toggle('hidden');
-      document.getElementById('brandDropdown').classList.add('hidden');
+      powertrainDropdown.classList.toggle('hidden');
+      brandDropdown.classList.add('hidden');
     });
 
     // Brand Selection
     document.querySelectorAll('.brand-option').forEach(btn => {
       btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         state.brand = e.target.dataset.brand;
         document.getElementById('brandFilterBtn').querySelector('span').textContent = 
           state.brand === 'all' ? 'Select Brand' : state.brand;
-        document.getElementById('brandDropdown').classList.add('hidden');
+        brandDropdown.classList.add('hidden');
         renderVehicles();
       });
     });
@@ -797,18 +896,21 @@
     // Powertrain Selection
     document.querySelectorAll('.powertrain-option').forEach(btn => {
       btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         state.powertrain = e.target.dataset.powertrain;
         document.getElementById('powertrainFilterBtn').querySelector('span').textContent = 
           state.powertrain === 'all' ? 'Powertrain Type' : e.target.textContent;
-        document.getElementById('powertrainDropdown').classList.add('hidden');
+        powertrainDropdown.classList.add('hidden');
         renderVehicles();
       });
     });
 
     // Close dropdowns on outside click
-    document.addEventListener('click', () => {
-      document.getElementById('brandDropdown').classList.add('hidden');
-      document.getElementById('powertrainDropdown').classList.add('hidden');
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.dropdown-container')) {
+        brandDropdown.classList.add('hidden');
+        powertrainDropdown.classList.add('hidden');
+      }
     });
 
     // Search with Debounce
@@ -841,16 +943,7 @@
     // Contact Form
     document.getElementById('contactForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      alert('Thank you for your message! Our concierge team will contact you within 24 hours.');
-      e.target.reset();
-    });
-
-    // Login Form
-    document.getElementById('loginForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      alert('Welcome back! You are now signed in to DARXZIN MOTORS.');
-      loginModal.classList.add('hidden');
-      loginModal.classList.remove('flex');
+      showToast('Thank you for your message! Our concierge team will contact you within 24 hours.', 'success');
       e.target.reset();
     });
 
@@ -871,6 +964,8 @@
           modal.classList.add('hidden');
           modal.classList.remove('flex');
         });
+        brandDropdown.classList.add('hidden');
+        powertrainDropdown.classList.add('hidden');
       }
     });
 
