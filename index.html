@@ -17,6 +17,11 @@
   <script src="https://cdn.tailwindcss.com">
   </script>
   
+  <!-- Locomotive Scroll for smooth scrolling -->
+  <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js">
+  </script>
+  <link href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css" rel="stylesheet">
+  
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -53,6 +58,21 @@
               900: '#1a1b1e',
               950: '#0a0b0d',
             }
+          },
+          animation: {
+            'float': 'float 3s ease-in-out infinite',
+            'float-slow': 'float 4s ease-in-out infinite',
+            'glow-pulse': 'glowPulse 2s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-20px)' },
+            },
+            glowPulse: {
+              '0%, 100%': { boxShadow: '0 0 20px rgba(212, 175, 55, 0.4)' },
+              '50%': { boxShadow: '0 0 40px rgba(212, 175, 55, 0.8)' },
+            }
           }
         }
       }
@@ -60,9 +80,13 @@
   </script>
   
   <style>
-    /* Custom Styles */
-    * {
+    /* Smooth Scrolling Container */
+    html {
       scroll-behavior: smooth;
+    }
+    
+    [data-scroll-container] {
+      perspective: 1px;
     }
     
     body {
@@ -70,53 +94,53 @@
       overflow-x: hidden;
     }
     
-    /* Simplified and fixed scroll animations */
-    .fade-in-up {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-      will-change: transform, opacity;
+    /* Floating Animation for DARXZIN */
+    .floating-text {
+      animation: floatText 3s ease-in-out infinite;
+      display: inline-block;
     }
     
-    .fade-in-up.visible {
+    .floating-text-delayed {
+      animation: floatText 3s ease-in-out 0.5s infinite;
+      display: inline-block;
+    }
+    
+    @keyframes floatText {
+      0%, 100% { 
+        transform: translateY(0px);
+        filter: drop-shadow(0 10px 20px rgba(212, 175, 55, 0.3));
+      }
+      50% { 
+        transform: translateY(-15px);
+        filter: drop-shadow(0 20px 30px rgba(212, 175, 55, 0.6));
+      }
+    }
+    
+    /* Instant reveal animations - no delay */
+    .reveal-instant {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                  transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    
+    .reveal-instant.visible {
       opacity: 1;
       transform: translateY(0);
+      transition-delay: 0s !important;
     }
     
-    .fade-in-left {
+    /* Card animations with minimal delay */
+    .card-reveal {
       opacity: 0;
-      transform: translateX(-60px);
-      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-      will-change: transform, opacity;
+      transform: translateY(40px) scale(0.95);
+      transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                  transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
     
-    .fade-in-left.visible {
+    .card-reveal.visible {
       opacity: 1;
-      transform: translateX(0);
-    }
-    
-    .fade-in-right {
-      opacity: 0;
-      transform: translateX(60px);
-      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-      will-change: transform, opacity;
-    }
-    
-    .fade-in-right.visible {
-      opacity: 1;
-      transform: translateX(0);
-    }
-    
-    .scale-in {
-      opacity: 0;
-      transform: scale(0.9);
-      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-      will-change: transform, opacity;
-    }
-    
-    .scale-in.visible {
-      opacity: 1;
-      transform: scale(1);
+      transform: translateY(0) scale(1);
     }
     
     .glass-morphism {
@@ -151,23 +175,14 @@
       background-clip: text;
     }
     
-    .hover-lift {
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    
-    .hover-lift:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 25px 50px -12px rgba(212, 175, 55, 0.25);
-    }
-    
     .car-card {
       transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
       cursor: pointer;
     }
     
     .car-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 25px 50px -12px rgba(212, 175, 55, 0.3);
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 25px 50px -12px rgba(212, 175, 55, 0.4);
     }
     
     .advanced-btn {
@@ -207,7 +222,6 @@
       transform: rotate(180deg);
     }
     
-    /* Dropdown z-index fix */
     .dropdown-container {
       position: relative;
       z-index: 50;
@@ -240,7 +254,6 @@
       background: #b8962a;
     }
     
-    /* Welcome page animations */
     .welcome-overlay {
       animation: fadeIn 1.5s ease;
     }
@@ -259,7 +272,6 @@
       100% { width: 100%; }
     }
 
-    /* Hero background */
     .hero-section {
       background-image: url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1920&q=80');
       background-size: cover;
@@ -282,7 +294,6 @@
       background: rgba(255, 255, 255, 0.7);
     }
 
-    /* Notification Toast */
     .toast-notification {
       position: fixed;
       top: 20px;
@@ -302,7 +313,6 @@
       }
     }
 
-    /* Particle effect for hero */
     .particle {
       position: absolute;
       width: 2px;
@@ -322,9 +332,19 @@
       }
     }
 
-    /* Smooth scrolling fix */
-    #vehicleGrid {
-      min-height: 200px;
+    /* Smooth parallax effect */
+    .parallax-slow {
+      transform: translateZ(-1px) scale(2);
+    }
+    
+    /* Futuristic scroll indicator */
+    .scroll-indicator {
+      animation: scrollIndicator 2s ease-in-out infinite;
+    }
+    
+    @keyframes scrollIndicator {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      50% { transform: translateY(10px); opacity: 0.5; }
     }
   </style>
 </head>
@@ -336,9 +356,9 @@
   <!-- Welcome Page -->
   <div id="welcomePage" class="fixed inset-0 z-[100] flex items-center justify-center welcome-overlay dark:bg-dark-950 bg-white">
     <div class="text-center space-y-8">
-      <div class="animate-float">
-        <h1 class="font-display text-6xl md:text-8xl font-black gold-text mb-4">DARXZIN</h1>
-        <p class="font-elegant text-2xl md:text-3xl dark:text-gold-400 text-gold-600">MOTORS</p>
+      <div>
+        <h1 class="font-display text-6xl md:text-8xl font-black gold-text mb-4 floating-text">DARXZIN</h1>
+        <p class="font-elegant text-2xl md:text-3xl dark:text-gold-400 text-gold-600 floating-text-delayed">MOTORS</p>
       </div>
       <div class="w-64 h-1 dark:bg-dark-800 bg-gray-200 rounded-full overflow-hidden mx-auto">
         <div class="loading-bar h-full gold-gradient rounded-full"></div>
@@ -347,14 +367,17 @@
     </div>
   </div>
 
-  <!-- Main Website -->
-  <div id="mainContent" class="hidden">
+  <!-- Main Website with Smooth Scroll Container -->
+  <div id="mainContent" class="hidden" data-scroll-container>
     
     <!-- Navigation -->
-    <nav class="glass-morphism sticky top-0 z-[60] px-6 py-4 fade-in-up">
+    <nav class="glass-morphism sticky top-0 z-[60] px-6 py-4" data-scroll data-scroll-sticky data-scroll-target="#mainContent">
       <div class="max-w-7xl mx-auto flex items-center justify-between">
         <div class="flex items-center space-x-8">
-          <h1 class="font-display text-2xl font-bold gold-text">DARXZIN</h1>
+          <div>
+            <h1 class="font-display text-2xl font-bold gold-text floating-text">DARXZIN</h1>
+            <p class="text-xs gold-text floating-text-delayed" style="font-size: 0.65rem;">MOTORS</p>
+          </div>
           <div class="hidden md:flex space-x-6">
             <a href="#home" class="text-sm hover:text-gold-500 transition-colors">Home</a>
             <a href="#inventory" class="text-sm hover:text-gold-500 transition-colors">Inventory</a>
@@ -379,29 +402,37 @@
     </nav>
 
     <!-- Hero Section -->
-    <section id="home" class="hero-section relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section id="home" class="hero-section relative min-h-screen flex items-center justify-center overflow-hidden" data-scroll-section>
       <div class="hero-overlay"></div>
       <div id="particles" class="absolute inset-0 z-10"></div>
       <div class="relative z-20 text-center px-4">
-        <h1 class="font-display text-6xl md:text-8xl font-black mb-6 gold-text drop-shadow-2xl fade-in-up">
-          DARXZIN MOTORS
+        <h1 class="font-display text-6xl md:text-8xl font-black mb-4 gold-text drop-shadow-2xl floating-text" data-scroll data-scroll-speed="2">
+          DARXZIN
         </h1>
-        <p class="text-xl md:text-2xl dark:text-gray-200 text-gray-800 mb-8 font-elegant drop-shadow-lg fade-in-up">
+        <p class="font-elegant text-2xl md:text-3xl dark:text-gold-400 text-gold-600 mb-2 floating-text-delayed" data-scroll data-scroll-speed="1.5">
+          MOTORS
+        </p>
+        <p class="text-xl md:text-2xl dark:text-gray-200 text-gray-800 mb-8 font-elegant drop-shadow-lg" data-scroll data-scroll-speed="1">
           Where Performance Meets Luxury
         </p>
-        <button onclick="document.getElementById('inventory').scrollIntoView({behavior: 'smooth'})" 
-                class="advanced-btn gold-gradient text-black px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform shadow-2xl scale-in">
+        <button onclick="scrollToInventory()" 
+                class="advanced-btn gold-gradient text-black px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform shadow-2xl animate-glow-pulse">
           Explore Collection
         </button>
+        <div class="mt-8 scroll-indicator">
+          <svg class="w-8 h-8 mx-auto text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+          </svg>
+        </div>
       </div>
     </section>
 
     <!-- Inventory Section -->
-    <section id="inventory" class="max-w-7xl mx-auto px-4 py-20">
-      <h2 class="font-display text-4xl font-bold text-center mb-12 gold-text fade-in-up">Performance Collection</h2>
+    <section id="inventory" class="max-w-7xl mx-auto px-4 py-20" data-scroll-section>
+      <h2 class="font-display text-4xl font-bold text-center mb-12 gold-text floating-text" data-scroll data-scroll-speed="0.5">Performance Collection</h2>
       
-      <!-- Advanced Search & Filters -->
-      <div class="glass-morphism rounded-3xl p-6 md:p-8 mb-12 space-y-6 relative z-40 fade-in-up">
+      <!-- Search & Filters -->
+      <div class="glass-morphism rounded-3xl p-6 md:p-8 mb-12 space-y-6 relative z-40" data-scroll data-scroll-speed="0.3">
         <div class="relative">
           <input type="text" id="searchInput" 
                  placeholder="Search by model, brand, or specification..."
@@ -459,35 +490,35 @@
         </div>
       </div>
       
-      <!-- Vehicle Grid -->
+      <!-- Vehicle Grid - Cards appear instantly -->
       <div id="vehicleGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 relative z-10">
-        <!-- Cards will be rendered here -->
+        <!-- Cards rendered here instantly -->
       </div>
     </section>
 
     <!-- About Section -->
-    <section id="about" class="dark:bg-dark-900 bg-gray-100 py-20">
+    <section id="about" class="dark:bg-dark-900 bg-gray-100 py-20" data-scroll-section>
       <div class="max-w-7xl mx-auto px-4">
-        <h2 class="font-display text-4xl font-bold text-center mb-12 gold-text fade-in-up">About DARXZIN MOTORS</h2>
+        <h2 class="font-display text-4xl font-bold text-center mb-12 gold-text floating-text" data-scroll data-scroll-speed="0.5">About DARXZIN MOTORS</h2>
         <div class="grid md:grid-cols-3 gap-8">
-          <div class="glass-morphism rounded-2xl p-8 text-center hover-lift fade-in-left">
+          <div class="glass-morphism rounded-2xl p-8 text-center hover-lift reveal-instant" data-scroll data-scroll-speed="0.8">
             <div class="text-4xl mb-4">🏎️</div>
             <h3 class="font-display text-xl font-bold mb-4">Heritage</h3>
             <p class="dark:text-gray-400 text-gray-600">Founded in 2025, we curate the finest performance vehicles from legendary manufacturers worldwide.</p>
           </div>
-          <div class="glass-morphism rounded-2xl p-8 text-center hover-lift scale-in">
+          <div class="glass-morphism rounded-2xl p-8 text-center hover-lift reveal-instant" data-scroll data-scroll-speed="1">
             <div class="text-4xl mb-4">⚡</div>
             <h3 class="font-display text-xl font-bold mb-4">Performance</h3>
             <p class="dark:text-gray-400 text-gray-600">Every vehicle in our collection is tested and verified for peak performance and driving excellence.</p>
           </div>
-          <div class="glass-morphism rounded-2xl p-8 text-center hover-lift fade-in-right">
+          <div class="glass-morphism rounded-2xl p-8 text-center hover-lift reveal-instant" data-scroll data-scroll-speed="1.2">
             <div class="text-4xl mb-4">👑</div>
             <h3 class="font-display text-xl font-bold mb-4">Excellence</h3>
             <p class="dark:text-gray-400 text-gray-600">We provide white-glove service and exclusive access to limited edition and special variants.</p>
           </div>
         </div>
         
-        <div class="mt-12 text-center space-x-6 fade-in-up">
+        <div class="mt-12 text-center space-x-6 reveal-instant">
           <button onclick="openPolicy('privacy')" class="text-sm dark:text-gold-400 text-gold-600 hover:underline">Privacy Policy</button>
           <button onclick="openPolicy('terms')" class="text-sm dark:text-gold-400 text-gold-600 hover:underline">Terms & Conditions</button>
         </div>
@@ -495,10 +526,10 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-20">
+    <section id="contact" class="py-20" data-scroll-section>
       <div class="max-w-4xl mx-auto px-4">
-        <h2 class="font-display text-4xl font-bold text-center mb-12 gold-text fade-in-up">Contact Us</h2>
-        <div class="glass-morphism rounded-3xl p-8 md:p-12 scale-in">
+        <h2 class="font-display text-4xl font-bold text-center mb-12 gold-text floating-text" data-scroll data-scroll-speed="0.5">Contact Us</h2>
+        <div class="glass-morphism rounded-3xl p-8 md:p-12 reveal-instant" data-scroll data-scroll-speed="0.3">
           <form id="contactForm" class="space-y-6">
             <div class="grid md:grid-cols-2 gap-6">
               <div>
@@ -528,9 +559,10 @@
     </section>
 
     <!-- Footer -->
-    <footer class="dark:bg-dark-900 bg-gray-100 border-t dark:border-gold-500/20 border-gray-300 py-8 fade-in-up">
+    <footer class="dark:bg-dark-900 bg-gray-100 border-t dark:border-gold-500/20 border-gray-300 py-8 reveal-instant" data-scroll-section>
       <div class="max-w-7xl mx-auto px-4 text-center">
-        <p class="font-display gold-text text-lg font-bold mb-2">DARXZIN MOTORS</p>
+        <p class="font-display gold-text text-lg font-bold mb-2 floating-text">DARXZIN</p>
+        <p class="text-xs gold-text mb-2 floating-text-delayed">MOTORS</p>
         <p class="text-sm dark:text-gray-400 text-gray-600">© 2025 DARXZIN MOTORS. All rights reserved.</p>
         <div class="mt-4 space-x-4">
           <a href="#" class="text-sm dark:text-gray-400 text-gray-600 hover:text-gold-500 transition-colors">Privacy Policy</a>
@@ -617,15 +649,6 @@
   </script>
 
   <script>
-    // Initialize AOS with simpler configuration
-    AOS.init({
-      duration: 800,
-      easing: 'ease-out',
-      once: false,
-      offset: 120,
-      disable: false
-    });
-
     // Vehicle Database
     const vehicles = [
       { id:1, brand:"BMW", model:"M2", trim:"Coupe", powertrain:"ICE", hp:453, torque:406, zeroTo60:3.9, topSpeed:155, engine:"3.0L Twin-Turbo I6", transmission:"8-speed automatic", drivetrain:"RWD", price:64200, image:"https://images.unsplash.com/photo-1603584173870-7f23fdae1b7c?w=800" },
@@ -671,7 +694,6 @@
       { id:41, brand:"Dodge", model:"Charger Daytona SRT", trim:"Banshee", powertrain:"Electric", hp:670, torque:627, zeroTo60:3.3, topSpeed:165, engine:"Dual Motor EV", transmission:"1-speed", drivetrain:"AWD", price:79995, image:"https://images.unsplash.com/photo-1669023624248-8b6b8b0b6b5c?w=800" }
     ];
 
-    // State Management
     let state = {
       brand: 'all',
       powertrain: 'all',
@@ -680,7 +702,6 @@
       search: ''
     };
 
-    // DOM Elements
     const welcomePage = document.getElementById('welcomePage');
     const mainContent = document.getElementById('mainContent');
     const vehicleGrid = document.getElementById('vehicleGrid');
@@ -693,7 +714,6 @@
     const policyContent = document.getElementById('policyContent');
     const toastContainer = document.getElementById('toastContainer');
 
-    // Toast Notification Function
     function showToast(message, type = 'success') {
       const toast = document.createElement('div');
       toast.className = 'toast-notification glass-morphism rounded-2xl p-6 shadow-2xl border border-gold-500/30 max-w-md';
@@ -707,7 +727,6 @@
         </div>
       `;
       toastContainer.appendChild(toast);
-      
       setTimeout(() => {
         toast.style.opacity = '0';
         toast.style.transition = 'opacity 0.5s ease';
@@ -715,7 +734,7 @@
       }, 4000);
     }
 
-    // Welcome Page Logic
+    // Welcome Page
     setTimeout(() => {
       welcomePage.style.opacity = '0';
       welcomePage.style.transition = 'opacity 1s ease';
@@ -723,26 +742,29 @@
         welcomePage.classList.add('hidden');
         mainContent.classList.remove('hidden');
         initScrollAnimations();
+        renderVehicles();
       }, 1000);
     }, 2500);
 
-    // Fixed Scroll Animation System
-    function initScrollAnimations() {
-      const observerOptions = {
-        threshold: 0.15,
-        rootMargin: '0px 0px -20px 0px'
-      };
+    // Scroll to inventory
+    window.scrollToInventory = function() {
+      document.getElementById('inventory').scrollIntoView({ behavior: 'smooth' });
+    };
 
+    // Instant scroll animations
+    function initScrollAnimations() {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
           }
         });
-      }, observerOptions);
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -10px 0px'
+      });
 
-      // Observe all animation elements
-      document.querySelectorAll('.fade-in-up, .fade-in-left, .fade-in-right, .scale-in').forEach(el => {
+      document.querySelectorAll('.reveal-instant, .card-reveal').forEach(el => {
         observer.observe(el);
       });
     }
@@ -751,7 +773,6 @@
     function createParticles() {
       const particlesContainer = document.getElementById('particles');
       if (!particlesContainer) return;
-      
       for (let i = 0; i < 30; i++) {
         const particle = document.createElement('div');
         particle.className = 'particle';
@@ -787,18 +808,10 @@
       sunIcon.classList.remove('hidden');
     }
 
-    // Filter Functions
     function getFilteredVehicles() {
       let result = [...vehicles];
-      
-      if (state.brand !== 'all') {
-        result = result.filter(v => v.brand === state.brand);
-      }
-      
-      if (state.powertrain !== 'all') {
-        result = result.filter(v => v.powertrain === state.powertrain);
-      }
-      
+      if (state.brand !== 'all') result = result.filter(v => v.brand === state.brand);
+      if (state.powertrain !== 'all') result = result.filter(v => v.powertrain === state.powertrain);
       if (state.search.trim()) {
         const query = state.search.toLowerCase();
         result = result.filter(v => 
@@ -808,39 +821,31 @@
           v.trim.toLowerCase().includes(query)
         );
       }
-      
       if (state.sort === 'price') {
         result.sort((a, b) => state.sortDirection.price ? a.price - b.price : b.price - a.price);
       } else if (state.sort === 'power') {
         result.sort((a, b) => state.sortDirection.power ? a.hp - b.hp : b.hp - a.hp);
       }
-      
       return result;
     }
 
-    // Render Vehicles - Fixed version
+    // Instant render - no delays
     function renderVehicles() {
       const filtered = getFilteredVehicles();
       
       if (filtered.length === 0) {
-        vehicleGrid.innerHTML = `
-          <div class="col-span-full text-center py-20 fade-in-up">
-            <p class="text-2xl dark:text-gray-400 text-gray-600">No vehicles match your criteria</p>
-          </div>`;
+        vehicleGrid.innerHTML = `<div class="col-span-full text-center py-20 reveal-instant visible"><p class="text-2xl dark:text-gray-400 text-gray-600">No vehicles match your criteria</p></div>`;
         initScrollAnimations();
         return;
       }
       
-      vehicleGrid.innerHTML = filtered.map((car, index) => `
-        <div class="car-card glass-morphism rounded-2xl overflow-hidden group fade-in-up" 
-             style="transition-delay: ${index * 0.05}s" 
+      vehicleGrid.innerHTML = filtered.map(car => `
+        <div class="car-card glass-morphism rounded-2xl overflow-hidden group card-reveal visible" 
              onclick="openCarModal(${car.id})">
           <div class="h-56 overflow-hidden relative">
             <img src="${car.image}" alt="${car.model}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
             <div class="absolute top-4 left-4">
-              <span class="dark:bg-dark-950/80 bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold">
-                ${car.powertrain}
-              </span>
+              <span class="dark:bg-dark-950/80 bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold">${car.powertrain}</span>
             </div>
           </div>
           <div class="p-6">
@@ -859,73 +864,36 @@
         </div>
       `).join('');
       
-      // Re-initialize animations for new cards
-      setTimeout(() => {
-        initScrollAnimations();
-      }, 50);
+      initScrollAnimations();
     }
 
-    // Car Detail Modal
     window.openCarModal = function(carId) {
       const car = vehicles.find(v => v.id === carId);
       if (!car) return;
-      
       modalContent.innerHTML = `
         <div class="grid md:grid-cols-2 gap-8">
           <div class="rounded-2xl overflow-hidden">
             <img src="${car.image}" alt="${car.model}" class="w-full h-full object-cover">
           </div>
           <div class="space-y-6">
-            <div>
-              <span class="text-sm gold-text">${car.brand}</span>
-              <h2 class="font-display text-3xl font-bold mt-2">${car.model}</h2>
-              <p class="text-xl dark:text-gray-300 text-gray-700">${car.trim}</p>
-            </div>
-            
+            <div><span class="text-sm gold-text">${car.brand}</span><h2 class="font-display text-3xl font-bold mt-2">${car.model}</h2><p class="text-xl dark:text-gray-300 text-gray-700">${car.trim}</p></div>
             <div class="grid grid-cols-2 gap-4">
-              <div class="dark:bg-dark-800 bg-gray-100 p-4 rounded-xl">
-                <p class="text-sm dark:text-gray-400 text-gray-600">Power</p>
-                <p class="text-2xl font-bold">${car.hp} hp</p>
-              </div>
-              <div class="dark:bg-dark-800 bg-gray-100 p-4 rounded-xl">
-                <p class="text-sm dark:text-gray-400 text-gray-600">Torque</p>
-                <p class="text-2xl font-bold">${car.torque} lb-ft</p>
-              </div>
-              <div class="dark:bg-dark-800 bg-gray-100 p-4 rounded-xl">
-                <p class="text-sm dark:text-gray-400 text-gray-600">0-60 mph</p>
-                <p class="text-2xl font-bold">${car.zeroTo60}s</p>
-              </div>
-              <div class="dark:bg-dark-800 bg-gray-100 p-4 rounded-xl">
-                <p class="text-sm dark:text-gray-400 text-gray-600">Top Speed</p>
-                <p class="text-2xl font-bold">${car.topSpeed} mph</p>
-              </div>
+              <div class="dark:bg-dark-800 bg-gray-100 p-4 rounded-xl"><p class="text-sm dark:text-gray-400 text-gray-600">Power</p><p class="text-2xl font-bold">${car.hp} hp</p></div>
+              <div class="dark:bg-dark-800 bg-gray-100 p-4 rounded-xl"><p class="text-sm dark:text-gray-400 text-gray-600">Torque</p><p class="text-2xl font-bold">${car.torque} lb-ft</p></div>
+              <div class="dark:bg-dark-800 bg-gray-100 p-4 rounded-xl"><p class="text-sm dark:text-gray-400 text-gray-600">0-60 mph</p><p class="text-2xl font-bold">${car.zeroTo60}s</p></div>
+              <div class="dark:bg-dark-800 bg-gray-100 p-4 rounded-xl"><p class="text-sm dark:text-gray-400 text-gray-600">Top Speed</p><p class="text-2xl font-bold">${car.topSpeed} mph</p></div>
             </div>
-            
             <div class="space-y-3">
-              <div class="flex justify-between">
-                <span class="dark:text-gray-400 text-gray-600">Engine</span>
-                <span class="font-semibold">${car.engine}</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="dark:text-gray-400 text-gray-600">Transmission</span>
-                <span class="font-semibold">${car.transmission}</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="dark:text-gray-400 text-gray-600">Drivetrain</span>
-                <span class="font-semibold">${car.drivetrain}</span>
-              </div>
+              <div class="flex justify-between"><span class="dark:text-gray-400 text-gray-600">Engine</span><span class="font-semibold">${car.engine}</span></div>
+              <div class="flex justify-between"><span class="dark:text-gray-400 text-gray-600">Transmission</span><span class="font-semibold">${car.transmission}</span></div>
+              <div class="flex justify-between"><span class="dark:text-gray-400 text-gray-600">Drivetrain</span><span class="font-semibold">${car.drivetrain}</span></div>
             </div>
-            
             <div class="flex items-center justify-between pt-4 border-t dark:border-gold-500/20 border-gray-200">
               <span class="text-3xl font-bold gold-text">$${car.price.toLocaleString()}</span>
-              <button onclick="inquireNow('${car.model}', '${car.trim}', ${car.price})" class="advanced-btn gold-gradient text-black px-6 py-3 rounded-full font-bold">
-                Inquire Now
-              </button>
+              <button onclick="inquireNow('${car.model}', '${car.trim}', ${car.price})" class="advanced-btn gold-gradient text-black px-6 py-3 rounded-full font-bold">Inquire Now</button>
             </div>
           </div>
-        </div>
-      `;
-      
+        </div>`;
       carModal.classList.remove('hidden');
       carModal.classList.add('flex');
     };
@@ -936,116 +904,47 @@
       carModal.classList.remove('flex');
     };
 
-    // Modal Close Handlers
-    document.getElementById('closeModal').addEventListener('click', () => {
-      carModal.classList.add('hidden');
-      carModal.classList.remove('flex');
-    });
+    document.getElementById('closeModal').addEventListener('click', () => { carModal.classList.add('hidden'); carModal.classList.remove('flex'); });
+    document.getElementById('closeLogin').addEventListener('click', () => { loginModal.classList.add('hidden'); loginModal.classList.remove('flex'); });
+    document.getElementById('closeRegister').addEventListener('click', () => { registerModal.classList.add('hidden'); registerModal.classList.remove('flex'); });
+    document.getElementById('closePolicy').addEventListener('click', () => { policyModal.classList.add('hidden'); policyModal.classList.remove('flex'); });
 
-    document.getElementById('closeLogin').addEventListener('click', () => {
-      loginModal.classList.add('hidden');
-      loginModal.classList.remove('flex');
-    });
-
-    document.getElementById('closeRegister').addEventListener('click', () => {
-      registerModal.classList.add('hidden');
-      registerModal.classList.remove('flex');
-    });
-
-    document.getElementById('closePolicy').addEventListener('click', () => {
-      policyModal.classList.add('hidden');
-      policyModal.classList.remove('flex');
-    });
-
-    // Login/Register Modals
-    document.getElementById('loginBtn').addEventListener('click', () => {
-      loginModal.classList.remove('hidden');
-      loginModal.classList.add('flex');
-    });
-
-    document.getElementById('registerBtn').addEventListener('click', () => {
-      loginModal.classList.add('hidden');
-      loginModal.classList.remove('flex');
-      registerModal.classList.remove('hidden');
-      registerModal.classList.add('flex');
-    });
-
-    document.getElementById('switchToLogin').addEventListener('click', () => {
-      registerModal.classList.add('hidden');
-      registerModal.classList.remove('flex');
-      loginModal.classList.remove('hidden');
-      loginModal.classList.add('flex');
-    });
+    document.getElementById('loginBtn').addEventListener('click', () => { loginModal.classList.remove('hidden'); loginModal.classList.add('flex'); });
+    document.getElementById('registerBtn').addEventListener('click', () => { loginModal.classList.add('hidden'); loginModal.classList.remove('flex'); registerModal.classList.remove('hidden'); registerModal.classList.add('flex'); });
+    document.getElementById('switchToLogin').addEventListener('click', () => { registerModal.classList.add('hidden'); registerModal.classList.remove('flex'); loginModal.classList.remove('hidden'); loginModal.classList.add('flex'); });
 
     document.getElementById('loginForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const email = e.target.querySelector('input[type="email"]').value;
       showToast(`Welcome back! Now you're a part of DARXZIN MOTORS family. Enjoy the world of luxury performance!`, 'success');
-      loginModal.classList.add('hidden');
-      loginModal.classList.remove('flex');
-      e.target.reset();
+      loginModal.classList.add('hidden'); loginModal.classList.remove('flex'); e.target.reset();
     });
 
     document.getElementById('registerForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const name = e.target.querySelector('input[type="text"]').value;
-      const email = e.target.querySelector('input[type="email"]').value;
       showToast(`Congratulations ${name}! Your account has been created. Welcome to DARXZIN MOTORS! 🎉`, 'success');
-      registerModal.classList.add('hidden');
-      registerModal.classList.remove('flex');
-      e.target.reset();
+      registerModal.classList.add('hidden'); registerModal.classList.remove('flex'); e.target.reset();
     });
 
-    // Policy Modal
     window.openPolicy = function(type) {
-      if (type === 'privacy') {
-        policyContent.innerHTML = `
-          <h2 class="font-display text-3xl font-bold mb-6 gold-text">Privacy Policy</h2>
-          <div class="space-y-4 dark:text-gray-300 text-gray-700">
-            <p>At DARXZIN MOTORS, we take your privacy seriously.</p>
-            <h3 class="font-bold text-xl mt-6">Information Collection</h3>
-            <p>We collect information you provide directly.</p>
-            <h3 class="font-bold text-xl mt-6">Data Protection</h3>
-            <p>We implement industry-standard security measures.</p>
-          </div>`;
-      } else {
-        policyContent.innerHTML = `
-          <h2 class="font-display text-3xl font-bold mb-6 gold-text">Terms & Conditions</h2>
-          <div class="space-y-4 dark:text-gray-300 text-gray-700">
-            <p>Welcome to DARXZIN MOTORS.</p>
-            <h3 class="font-bold text-xl mt-6">Use of Service</h3>
-            <p>Users must be 18 years or older.</p>
-            <h3 class="font-bold text-xl mt-6">Intellectual Property</h3>
-            <p>All content is protected by copyright laws.</p>
-          </div>`;
-      }
-      
-      policyModal.classList.remove('hidden');
-      policyModal.classList.add('flex');
+      policyContent.innerHTML = type === 'privacy' ? 
+        `<h2 class="font-display text-3xl font-bold mb-6 gold-text">Privacy Policy</h2><div class="space-y-4 dark:text-gray-300 text-gray-700"><p>At DARXZIN MOTORS, we take your privacy seriously.</p><h3 class="font-bold text-xl mt-6">Information Collection</h3><p>We collect information you provide directly.</p><h3 class="font-bold text-xl mt-6">Data Protection</h3><p>We implement industry-standard security measures.</p></div>` :
+        `<h2 class="font-display text-3xl font-bold mb-6 gold-text">Terms & Conditions</h2><div class="space-y-4 dark:text-gray-300 text-gray-700"><p>Welcome to DARXZIN MOTORS.</p><h3 class="font-bold text-xl mt-6">Use of Service</h3><p>Users must be 18 years or older.</p><h3 class="font-bold text-xl mt-6">Intellectual Property</h3><p>All content is protected by copyright laws.</p></div>`;
+      policyModal.classList.remove('hidden'); policyModal.classList.add('flex');
     };
 
-    // Dropdown Handlers
     const brandDropdown = document.getElementById('brandDropdown');
     const powertrainDropdown = document.getElementById('powertrainDropdown');
     
-    document.getElementById('brandFilterBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      brandDropdown.classList.toggle('hidden');
-      powertrainDropdown.classList.add('hidden');
-    });
-
-    document.getElementById('powertrainFilterBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      powertrainDropdown.classList.toggle('hidden');
-      brandDropdown.classList.add('hidden');
-    });
+    document.getElementById('brandFilterBtn').addEventListener('click', (e) => { e.stopPropagation(); brandDropdown.classList.toggle('hidden'); powertrainDropdown.classList.add('hidden'); });
+    document.getElementById('powertrainFilterBtn').addEventListener('click', (e) => { e.stopPropagation(); powertrainDropdown.classList.toggle('hidden'); brandDropdown.classList.add('hidden'); });
 
     document.querySelectorAll('.brand-option').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         state.brand = e.target.dataset.brand;
-        document.getElementById('brandFilterBtn').querySelector('span').textContent = 
-          state.brand === 'all' ? 'Select Brand' : state.brand;
+        document.getElementById('brandFilterBtn').querySelector('span').textContent = state.brand === 'all' ? 'Select Brand' : state.brand;
         brandDropdown.classList.add('hidden');
         renderVehicles();
       });
@@ -1055,77 +954,42 @@
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         state.powertrain = e.target.dataset.powertrain;
-        document.getElementById('powertrainFilterBtn').querySelector('span').textContent = 
-          state.powertrain === 'all' ? 'Powertrain Type' : e.target.textContent;
+        document.getElementById('powertrainFilterBtn').querySelector('span').textContent = state.powertrain === 'all' ? 'Powertrain Type' : e.target.textContent;
         powertrainDropdown.classList.add('hidden');
         renderVehicles();
       });
     });
 
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('.dropdown-container')) {
-        brandDropdown.classList.add('hidden');
-        powertrainDropdown.classList.add('hidden');
-      }
-    });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.dropdown-container')) { brandDropdown.classList.add('hidden'); powertrainDropdown.classList.add('hidden'); } });
 
-    // Search with Debounce
     let searchTimeout;
-    searchInput.addEventListener('input', (e) => {
-      clearTimeout(searchTimeout);
-      searchTimeout = setTimeout(() => {
-        state.search = e.target.value;
-        renderVehicles();
-      }, 300);
-    });
+    searchInput.addEventListener('input', (e) => { clearTimeout(searchTimeout); searchTimeout = setTimeout(() => { state.search = e.target.value; renderVehicles(); }, 300); });
 
-    // Sort Handlers
     document.getElementById('sortByPrice').addEventListener('click', function() {
-      state.sortDirection.price = !state.sortDirection.price;
-      state.sort = 'price';
+      state.sortDirection.price = !state.sortDirection.price; state.sort = 'price';
       this.textContent = `Price ${state.sortDirection.price ? '↑' : '↓'}`;
-      document.getElementById('sortByPower').textContent = 'Power ↑↓';
-      renderVehicles();
+      document.getElementById('sortByPower').textContent = 'Power ↑↓'; renderVehicles();
     });
 
     document.getElementById('sortByPower').addEventListener('click', function() {
-      state.sortDirection.power = !state.sortDirection.power;
-      state.sort = 'power';
+      state.sortDirection.power = !state.sortDirection.power; state.sort = 'power';
       this.textContent = `Power ${state.sortDirection.power ? '↑' : '↓'}`;
-      document.getElementById('sortByPrice').textContent = 'Price ↑↓';
-      renderVehicles();
+      document.getElementById('sortByPrice').textContent = 'Price ↑↓'; renderVehicles();
     });
 
-    // Contact Form
-    document.getElementById('contactForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      showToast('Thank you for your message! Our concierge team will contact you within 24 hours.', 'success');
-      e.target.reset();
-    });
+    document.getElementById('contactForm').addEventListener('submit', (e) => { e.preventDefault(); showToast('Thank you for your message! Our concierge team will contact you within 24 hours.', 'success'); e.target.reset(); });
 
-    // Modal backdrop clicks
     [carModal, loginModal, registerModal, policyModal].forEach(modal => {
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
-          modal.classList.add('hidden');
-          modal.classList.remove('flex');
-        }
-      });
+      modal.addEventListener('click', (e) => { if (e.target === modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); } });
     });
 
-    // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        [carModal, loginModal, registerModal, policyModal].forEach(modal => {
-          modal.classList.add('hidden');
-          modal.classList.remove('flex');
-        });
-        brandDropdown.classList.add('hidden');
-        powertrainDropdown.classList.add('hidden');
+        [carModal, loginModal, registerModal, policyModal].forEach(modal => { modal.classList.add('hidden'); modal.classList.remove('flex'); });
+        brandDropdown.classList.add('hidden'); powertrainDropdown.classList.add('hidden');
       }
     });
 
-    // Initialize
     createParticles();
     renderVehicles();
   </script>
